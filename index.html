@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De Cero a Pro: cursos de Meta Ads, Go High Level y Agentes IA</title>
+  <meta name="description" content="Tres rutas prácticas para dominar publicidad, automatización e inteligencia artificial. Maqueta con contenido simulado.">
+  <meta name="robots" content="noindex"><!-- Quitar al publicar la versión real -->
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2316181D'/%3E%3Cellipse cx='16' cy='16' rx='6.5' ry='8' fill='none' stroke='%23fff' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+
+<!-- =============== 1. BARRA SUPERIOR =============== -->
+<header class="barra" id="inicio">
+  <div class="contenedor barra__fila">
+    <!-- LOGO PROVISIONAL (tipográfico). Al recibir el logo oficial, sustituir el contenido
+         de cada .logo por: <img src="assets/img/logo-de-cero-a-pro.svg" alt="De Cero a Pro" height="28">
+         Aparece en: barra superior, ilustración de la suite y pie de página. -->
+    <a class="logo" href="#inicio">De Cero a <b>Pro</b></a>
+    <nav class="barra__nav" id="menu" aria-label="Cursos">
+      <a href="#meta-ads" data-ir="meta">Meta Ads</a>
+      <a href="#go-high-level" data-ir="ghl">Go High Level</a>
+      <a href="#agentes-ia" data-ir="ia">Agentes IA</a>
+    </nav>
+    <a class="btn btn--marca btn--chico" href="#precio">Quiero entrar</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menú de cursos"><span></span><span></span></button>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- =============== 2. HERO DEL ECOSISTEMA =============== -->
+<section class="hero" aria-labelledby="titulo-hero">
+  <div class="contenedor hero__rejilla">
+    <div class="hero__texto">
+      <h1 id="titulo-hero">De Cero <b>a Pro</b></h1>
+      <p class="entrada">Tres rutas prácticas para dominar la publicidad, la automatización y la inteligencia artificial en tu negocio.</p>
+    </div>
+
+    <!-- IMAGEN PENDIENTE: hero-ecosistema-16x9.webp (1920×1080, 16:9)
+         PROMPT: "Composición editorial 16:9, fondo gris muy claro #F4F5F7, secuencia de cinco
+         formas de cero tridimensionales en grafito #16181D que ganan grosor de izquierda a derecha,
+         luz de estudio suave, espacio negativo arriba a la izquierda, paleta neutra estricta,
+         sin texto dentro de la imagen." Versión completa: prompts-imagenes.md, imagen 1.
+         Para sustituir: cambiar el <svg> por <img src="assets/img/hero-ecosistema-16x9.webp" alt="…">
+         y borrar el <figcaption>. -->
+    <figure class="medio hero__imagen">
+      <svg viewBox="60 34 1480 832" role="img" aria-label="Cinco ceros que pasan de un trazo muy fino a una forma llena">
+        <g class="ceros" fill="none" stroke="#16181D">
+          <ellipse cx="290" cy="450" rx="200" ry="236" stroke-width="2"/>
+          <ellipse cx="540" cy="450" rx="194" ry="230" stroke-width="14"/>
+          <ellipse cx="800" cy="450" rx="180" ry="216" stroke-width="42"/>
+          <ellipse cx="1060" cy="450" rx="156" ry="192" stroke-width="90"/>
+          <ellipse cx="1320" cy="450" rx="200" ry="236" stroke="none" fill="#16181D"/>
+        </g>
+      </svg>
+      <figcaption>Imagen pendiente: hero-ecosistema-16x9.webp</figcaption>
+    </figure>
+
+    <ul class="hero__cursos">
+      <li><a class="tarjeta-curso" data-theme="meta" href="#meta-ads" data-ir="meta">
+        <span class="tarjeta-curso__nombre">Meta <b>Ads</b></span>
+        <span class="tarjeta-curso__texto">Campañas que traen clientes</span>
+      </a></li>
+      <li><a class="tarjeta-curso" data-theme="ghl" href="#go-high-level" data-ir="ghl">
+        <span class="tarjeta-curso__nombre">Go <b>High Level</b></span>
+        <span class="tarjeta-curso__texto">Seguimiento en automático</span>
+      </a></li>
+      <li><a class="tarjeta-curso" data-theme="ia" href="#agentes-ia" data-ir="ia">
+        <span class="tarjeta-curso__nombre">Agentes <b>IA</b></span>
+        <span class="tarjeta-curso__texto">Asistentes que trabajan contigo</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- =============== 3 y 4. SELECTOR + DETALLE ===============
+     UNA sola plantilla. script.js cambia data-theme en esta sección
+     y pinta el contenido desde el objeto CURSOS. -->
+<section class="curso" id="curso" data-theme="meta" aria-labelledby="titulo-selector">
+  <div class="contenedor">
+    <div class="selector">
+      <h2 id="titulo-selector">Elige <b>tu ruta</b></h2>
+      <div class="pestanas" role="tablist" aria-labelledby="titulo-selector">
+        <button role="tab" type="button" id="tab-meta" data-curso="meta" aria-controls="panel-curso" aria-selected="true">Meta Ads</button>
+        <button role="tab" type="button" id="tab-ghl" data-curso="ghl" aria-controls="panel-curso" aria-selected="false" tabindex="-1">Go High Level</button>
+        <button role="tab" type="button" id="tab-ia" data-curso="ia" aria-controls="panel-curso" aria-selected="false" tabindex="-1">Agentes IA</button>
+      </div>
+    </div>
+    <div class="panel" id="panel-curso" role="tabpanel" tabindex="0" aria-labelledby="tab-meta">
+      <noscript><p>Activa JavaScript para ver el detalle de cada curso.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- =============== 5. COMPARATIVA =============== (columnas generadas desde CURSOS) -->
+<section class="seccion" id="comparativa" aria-labelledby="titulo-comparativa">
+  <div class="contenedor">
+    <div class="encabezado aparece">
+      <h2 id="titulo-comparativa">Los tres cursos, <b>lado a lado</b></h2>
+      <p class="entrada">El mismo método en cada ruta. Elige por el problema que quieres resolver primero.</p>
+    </div>
+    <div class="comparativa" data-lista="comparativa"></div>
+  </div>
+</section>
+
+<!-- =============== 6. CÓMO FUNCIONA =============== -->
+<section class="seccion seccion--gris" aria-labelledby="titulo-pasos">
+  <div class="contenedor">
+    <div class="encabezado aparece"><h2 id="titulo-pasos">Cómo <b>funciona</b></h2></div>
+    <ol class="pasos">
+      <li class="aparece"><span class="cero cero--1" aria-hidden="true">1</span>
+        <h3>Eliges <b>tu ruta</b></h3>
+        <p>Empieza por publicidad, automatización o inteligencia artificial, según lo que tu negocio necesite hoy.</p></li>
+      <li class="aparece"><span class="cero cero--2" aria-hidden="true">2</span>
+        <h3>Aprendes <b>con videos</b></h3>
+        <p>Lecciones cortas en orden, con la pantalla a la vista para que sigas cada paso a tu ritmo.</p></li>
+      <li class="aparece"><span class="cero cero--3" aria-hidden="true">3</span>
+        <h3>Aplicas <b>con plantillas</b></h3>
+        <p>Trabajas sobre plantillas y recursos generados con IA que adaptas a tu marca y a tu oferta.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- =============== 7. RECURSOS GENERADOS CON IA =============== -->
+<section class="seccion seccion--grafito" aria-labelledby="titulo-recursos">
+  <div class="contenedor">
+    <div class="encabezado aparece">
+      <h2 id="titulo-recursos">Una imagen, <b>todas las versiones</b></h2>
+      <p class="entrada">Cada recurso visual de los cursos viene con su prompt. Cambias la paleta o el formato, lo generas otra vez y tienes una pieza lista para tu campaña.</p>
+    </div>
+    <div class="taller aparece">
+      <!-- IMAGEN PENDIENTE: persona-suite-16x9.webp (1920×1080) y persona-suite-4x5.webp (1080×1350)
+           PROMPT: "Fotografía editorial de una persona profesional en una suite/oficina moderna con
+           ventanales, sentada ante un escritorio con laptop, rodeada por paneles gráficos flotantes
+           (gráficas, chat, calendario) y por el logo adjunto de De Cero a Pro en la pared; paleta
+           estricta según el curso; espacio negativo a la izquierda para titular; sin texto dentro de
+           la imagen, salvo el logo adjunto." Versión completa: prompts-imagenes.md, imagen 12.
+           Para sustituir: cambiar el <svg> por <img> y borrar el <figcaption>. Para conservar el
+           cambio de paleta con fotos, ver README.md, "Imagen de la suite". -->
+      <figure class="medio suite" id="suite" data-formato="16:9">
+        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustración provisional: una persona trabaja en una oficina moderna rodeada de gráficas, un chat, un calendario y el logo De Cero a Pro">
+          <rect class="s-fondo" y="-100" width="1600" height="1200"/>
+          <g class="s-ventana"><rect x="70" y="70" width="330" height="560" rx="18"/><rect x="430" y="70" width="330" height="560" rx="18"/><rect x="790" y="70" width="330" height="560" rx="18"/><rect x="1150" y="70" width="380" height="560" rx="18"/></g>
+          <g class="s-ciudad"><path d="M70 630V430h70v-60h90v110h60v-70h110v220zM430 630V400h80v-90h70v150h80v-60h100v230zM790 630V360h60v90h90V340h80v130h100v160zM1150 630V450h90V320h80v160h80v-90h130v240z"/></g>
+          <ellipse class="s-aro" cx="800" cy="430" rx="330" ry="372" stroke-width="30"/>
+          <ellipse class="s-aro" cx="800" cy="430" rx="430" ry="482" stroke-width="4"/>
+          <rect class="s-piso" y="720" width="1600" height="380"/>
+          <!-- persona -->
+          <path class="s-cabello" d="M690 330c-8-110 46-172 116-172s120 58 112 166c-4 60 22 84 14 138-40 34-206 36-244 0-10-50 6-80 2-132z"/>
+          <path class="s-piel-2" d="M758 400h92v92c0 30-92 30-92 0z"/>
+          <path class="s-saco" d="M540 740c0-170 60-232 218-262 20 34 72 34 92 0 158 30 218 92 218 262z"/>
+          <path class="s-camisa" d="M752 480c20 46 84 46 104 0l14 4-66 150-66-150z"/>
+          <path class="s-solapa" d="M738 482l-40 26 20 60-16 20 102 152V634zM870 482l40 26-20 60 16 20-102 152V634z"/>
+          <ellipse class="s-piel" cx="804" cy="322" rx="76" ry="96"/>
+          <path class="s-cabello" d="M726 318c0-80 36-118 84-118 46 0 76 34 72 112-34-8-62-30-78-60-14 34-42 56-78 66z"/>
+          <!-- escritorio y laptop -->
+          <rect class="s-mesa" x="250" y="736" width="1100" height="34" rx="17"/>
+          <path class="s-laptop" d="M650 590h308a18 18 0 0 1 18 18v132H632V608a18 18 0 0 1 18-18z"/>
+          <ellipse class="s-marca" cx="804" cy="664" rx="22" ry="27" stroke-width="10"/>
+          <rect class="s-laptop-2" x="596" y="732" width="416" height="14" rx="7"/>
+          <!-- elementos gráficos -->
+          <g transform="rotate(-5 560 250)"><rect class="s-panel" x="470" y="170" width="190" height="150" rx="26"/><g class="s-barras"><rect x="498" y="262" width="22" height="30" rx="7"/><rect x="530" y="242" width="22" height="50" rx="7"/><rect x="562" y="250" width="22" height="42" rx="7"/><rect x="594" y="216" width="22" height="76" rx="7"/></g></g>
+          <g transform="rotate(5 1060 240)"><path class="s-tono" d="M976 170h180a28 28 0 0 1 28 28v66a28 28 0 0 1-28 28h-30l-34 32v-32H976a28 28 0 0 1-28-28v-66a28 28 0 0 1 28-28z"/><g class="s-linea-clara"><rect x="980" y="206" width="150" height="12" rx="6"/><rect x="980" y="234" width="100" height="12" rx="6"/></g></g>
+          <g transform="rotate(4 1120 490)"><rect class="s-panel" x="1030" y="420" width="170" height="150" rx="26"/><g class="s-barras"><circle cx="1066" cy="462" r="10"/><circle cx="1066" cy="496" r="10"/><circle cx="1066" cy="530" r="10"/></g><g class="s-linea"><rect x="1088" y="456" width="84" height="12" rx="6"/><rect x="1088" y="490" width="60" height="12" rx="6"/><rect x="1088" y="524" width="84" height="12" rx="6"/></g></g>
+          <g transform="rotate(-4 500 500)"><rect class="s-tono" x="428" y="430" width="140" height="140" rx="30"/><path class="s-play" d="M478 466l54 34-54 34z"/></g>
+          <!-- logo provisional -->
+          <g class="s-logo" transform="translate(804 846)"><rect x="-190" y="-40" width="380" height="76" rx="38"/><text text-anchor="middle" y="13">De Cero a <tspan font-weight="700">Pro</tspan></text></g>
+        </svg>
+        <figcaption>Imagen pendiente: <span id="suite-archivo">persona-suite-16x9.webp</span></figcaption>
+      </figure>
+      <div class="taller__panel">
+        <fieldset><legend>Paleta</legend>
+          <div class="opciones">
+            <label><input type="radio" name="paleta" value="marca" checked><span>Marca madre</span></label>
+            <label><input type="radio" name="paleta" value="meta"><span>Meta Ads</span></label>
+            <label><input type="radio" name="paleta" value="ghl"><span>Go High Level</span></label>
+            <label><input type="radio" name="paleta" value="ia"><span>Agentes IA</span></label>
+          </div></fieldset>
+        <fieldset><legend>Formato</legend>
+          <div class="opciones">
+            <label><input type="radio" name="formato" value="16:9" checked><span>16:9 para web</span></label>
+            <label><input type="radio" name="formato" value="4:5"><span>4:5 para anuncios</span></label>
+          </div></fieldset>
+        <div class="prompt">
+          <p class="prompt__titulo" id="prompt-titulo">Prompt listo para usar</p>
+          <p class="prompt__texto" id="prompt-texto" aria-live="polite"></p>
+          <button class="btn btn--claro btn--chico" type="button" id="copiar-prompt">Copiar prompt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== 8. TESTIMONIOS =============== (desde CURSOS) -->
+<section class="seccion" aria-labelledby="titulo-testimonios">
+  <div class="contenedor">
+    <div class="encabezado aparece"><h2 id="titulo-testimonios">Lo que se llevan <b>quienes lo aplican</b></h2></div>
+    <div class="testimonios" data-lista="testimonios"></div>
+  </div>
+</section>
+
+<!-- =============== 9. PRECIO Y GARANTÍA =============== -->
+<section class="seccion seccion--gris" id="precio" aria-labelledby="titulo-precio">
+  <div class="contenedor precio">
+    <div class="precio__lista aparece">
+      <h2 id="titulo-precio">Un pago <b>por curso</b></h2>
+      <p class="entrada">Pagas una vez y entras a la ruta que elegiste. <span class="sim">[SIMULADO]</span></p>
+      <ul data-lista="precios"></ul>
+    </div>
+    <aside class="garantia aparece" aria-labelledby="titulo-garantia">
+      <span class="cero cero--2" aria-hidden="true">7</span>
+      <h3 id="titulo-garantia">7 días <b>de garantía</b></h3>
+      <p><span class="sim">[SIMULADO]</span> Entra, mira las primeras lecciones y decide con calma. Si la ruta no es para ti, escribes dentro de los primeros 7 días y te devolvemos tu pago.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- =============== 10. PREGUNTAS FRECUENTES =============== -->
+<section class="seccion" aria-labelledby="titulo-faq">
+  <div class="contenedor faq">
+    <h2 id="titulo-faq" class="aparece">Preguntas <b>frecuentes</b></h2>
+    <div class="acordeon aparece">
+      <details name="faq"><summary><h3>¿Necesito experiencia previa?</h3></summary><div><p>No. Cada ruta parte de los conceptos básicos y avanza hasta la aplicación en un negocio. Si ya tienes experiencia, puedes ir directo al módulo que te interese. <span class="sim">[SIMULADO]</span></p></div></details>
+      <details name="faq"><summary><h3>¿Con qué curso me conviene empezar?</h3></summary><div><p>Si te faltan prospectos, empieza por Meta Ads. Si ya te llegan y se enfrían, por Go High Level. Si respondes lo mismo todos los días, por Agentes IA. <span class="sim">[SIMULADO]</span></p></div></details>
+      <details name="faq"><summary><h3>¿Cuánto tiempo tengo acceso?</h3></summary><div><p>El acceso dura 12 meses desde tu inscripción, con las actualizaciones que se publiquen en ese periodo. <span class="sim">[SIMULADO]</span></p></div></details>
+      <details name="faq"><summary><h3>¿Las herramientas están incluidas en el precio?</h3></summary><div><p>El precio cubre el curso y sus recursos. La inversión en anuncios y las suscripciones a plataformas externas se pagan aparte, directamente con cada proveedor. <span class="sim">[SIMULADO]</span></p></div></details>
+      <details name="faq"><summary><h3>¿Puedo tomar los tres cursos?</h3></summary><div><p>Sí. Son independientes y se complementan: la publicidad trae prospectos, la automatización les da seguimiento y los agentes atienden las conversaciones. <span class="sim">[SIMULADO]</span></p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- =============== 11. CIERRE =============== -->
+<section class="seccion seccion--grafito cierre" aria-labelledby="titulo-cierre">
+  <div class="contenedor">
+    <h2 id="titulo-cierre" class="aparece">Empieza en cero. <b>Avanza hasta pro.</b></h2>
+    <ul class="hero__cursos aparece">
+      <li><a class="tarjeta-curso" data-theme="meta" href="#meta-ads" data-ir="meta"><span class="tarjeta-curso__nombre">Meta <b>Ads</b></span><span class="tarjeta-curso__texto">Quiero vender con anuncios</span></a></li>
+      <li><a class="tarjeta-curso" data-theme="ghl" href="#go-high-level" data-ir="ghl"><span class="tarjeta-curso__nombre">Go <b>High Level</b></span><span class="tarjeta-curso__texto">Quiero automatizar mi negocio</span></a></li>
+      <li><a class="tarjeta-curso" data-theme="ia" href="#agentes-ia" data-ir="ia"><span class="tarjeta-curso__nombre">Agentes <b>IA</b></span><span class="tarjeta-curso__texto">Quiero crear mis agentes</span></a></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<!-- =============== 12. PIE =============== -->
+<footer class="pie">
+  <div class="contenedor">
+    <div class="pie__fila">
+      <a class="logo" href="#inicio">De Cero a <b>Pro</b></a>
+      <nav aria-label="Pie de página">
+        <a href="#meta-ads" data-ir="meta">Meta Ads</a>
+        <a href="#go-high-level" data-ir="ghl">Go High Level</a>
+        <a href="#agentes-ia" data-ir="ia">Agentes IA</a>
+        <a href="#precio">Precios</a>
+      </nav>
+    </div>
+    <p>Esta página es una maqueta. Los textos marcados con <span class="sim">[SIMULADO]</span> (precios, duraciones, temarios, testimonios y condiciones) son ejemplos y no representan una oferta real. Meta y Go High Level son marcas de sus respectivos dueños.</p>
+  </div>
+</footer>
+
+<div class="aviso" role="status" aria-live="polite"></div>
+</body>
+</html>
