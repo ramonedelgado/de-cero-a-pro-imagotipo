@@ -15,6 +15,8 @@ const CURSOS = {
     hash: 'meta-ads',
     nombre: ['Meta', 'Ads'],
     nombreCorto: 'Meta Ads',
+    icono: 'megafono',
+    iconos: { beneficios: ['diana', 'usuarios', 'imagen', 'grafica'], temario: ['capas', 'usuarios', 'imagen', 'nodos', 'sube'] },
     promesa: 'Crea campañas que venden y entiende cada número antes de invertir más.',
     /* IMÁGENES PENDIENTES: hero-meta-ads-16x9.webp y tarjeta-meta-ads-4x5.webp
        Prompts completos en prompts-imagenes.md, imágenes 2 y 5. Versión corta:
@@ -52,6 +54,8 @@ const CURSOS = {
     hash: 'go-high-level',
     nombre: ['Go', 'High Level'],
     nombreCorto: 'Go High Level',
+    icono: 'embudo',
+    iconos: { beneficios: ['usuarios', 'plantilla', 'chat', 'calendario'], temario: ['ajustes', 'plantilla', 'rayo', 'chat', 'grafica'] },
     promesa: 'Reúne prospectos, citas y mensajes en un sistema que da seguimiento por ti.',
     /* IMÁGENES PENDIENTES: hero-go-high-level-16x9.webp y tarjeta-go-high-level-4x5.webp
        Prompts completos en prompts-imagenes.md, imágenes 3 y 6. Versión corta:
@@ -88,6 +92,8 @@ const CURSOS = {
     hash: 'agentes-ia',
     nombre: ['Agentes', 'IA'],
     nombreCorto: 'Agentes IA',
+    icono: 'agente',
+    iconos: { beneficios: ['reloj', 'sube', 'texto', 'nodos'], temario: ['agente', 'texto', 'chat', 'imagen', 'nodos'] },
     promesa: 'Construye asistentes que atienden, venden y crean contenido con tus propias reglas.',
     /* IMÁGENES PENDIENTES: hero-agentes-ia-16x9.webp y tarjeta-agentes-ia-4x5.webp
        Prompts completos en prompts-imagenes.md, imágenes 4 y 7. Versión corta:
@@ -127,6 +133,9 @@ const $$ = (s, n = document) => [...n.querySelectorAll(s)];
 const t = (texto) => texto.replaceAll('[SIMULADO]', '<span class="sim">[SIMULADO]</span>');
 const SIM = t('[SIMULADO]');
 const titulo = (c) => `${c.nombre[0]} <b>${c.nombre[1]}</b>`;
+/* Íconos de línea: los símbolos #i-… están al inicio de index.html */
+const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const FLECHA = ico('flecha');
 const ids = Object.keys(CURSOS);
 const lista = (items) => `<ul class="lista">${items.map((i) => `<li>${t(i)}</li>`).join('')}</ul>`;
 
@@ -140,6 +149,7 @@ const plantillaDetalle = (id, c) => `
       ${c.imagen.pendiente ? `<figcaption>Imagen pendiente: <span class="solo-ancho">${c.imagen.pendiente[0]}</span><span class="solo-movil">${c.imagen.pendiente[1]}</span></figcaption>` : ''}
     </figure>
     <div class="portada__texto">
+      <p class="antetitulo">Curso en video</p>
       <h3>De Cero a Pro en <b>${c.nombreCorto}</b></h3>
       <p class="portada__promesa">${c.promesa}</p>
       <dl class="datos">
@@ -147,38 +157,38 @@ const plantillaDetalle = (id, c) => `
         <div><dt>Nivel</dt><dd>${t(c.nivel)}</dd></div>
         <div><dt>Precio</dt><dd>${c.precio} USD ${SIM}</dd></div>
       </dl>
-      <button class="btn" type="button" data-pago="${id}">Entrar a ${c.nombreCorto}</button>
+      <button class="btn" type="button" data-pago="${id}">Entrar a ${c.nombreCorto} ${FLECHA}</button>
     </div>
   </div>
 
-  <div class="bloque bloque--lado">
+  <div class="bloque">
     <h3>Qué <b>aprenderás</b></h3>
     <ul class="beneficios">
-      ${c.beneficios.map(([h, p], i) => `<li><span class="cero cero--mini g${i + 1}" aria-hidden="true"></span><div><h4>${h}</h4><p>${p}</p></div></li>`).join('')}
+      ${c.beneficios.map(([h, p], i) => `<li><span class="chip">${ico(c.iconos.beneficios[i])}</span><div><h4>${h}</h4><p>${p}</p></div></li>`).join('')}
     </ul>
   </div>
 
   <div class="bloque bloque--doble">
-    <div><h3>Para <b>quién es</b></h3>${lista(c.para)}</div>
-    <div><h3>Qué <b>incluye</b></h3>${lista(c.incluye)}</div>
+    <div class="lamina"><h3>Para <b>quién es</b></h3>${lista(c.para)}</div>
+    <div class="lamina lamina--color"><h3>Qué <b>incluye</b></h3>${lista(c.incluye)}</div>
   </div>
 
-  <div class="bloque bloque--lado">
+  <div class="bloque">
     <div><h3>Temario en <b>5 módulos</b></h3><p>${SIM}</p></div>
-    <div class="acordeon">
-      ${c.temario.map(([h, p], i) => `<details name="temario"${i ? '' : ' open'}><summary><h3>Módulo ${i + 1}. ${h}</h3></summary><div><p>${p} ${SIM}</p></div></details>`).join('')}
+    <div class="acordeon acordeon--modulos">
+      ${c.temario.map(([h, p], i) => `<details name="temario"${i ? '' : ' open'}><summary>${ico(c.iconos.temario[i])}<h3><span class="modulo">Módulo ${i + 1}</span> ${h}</h3><span class="ir">${FLECHA}</span></summary><div><p>${p} ${SIM}</p></div></details>`).join('')}
     </div>
   </div>
 
   <div class="llamada">
     <div><h3>${c.cierre[0]} <b>${c.cierre[1]}</b></h3><p>${c.precio} USD, pago único ${SIM}</p></div>
-    <button class="btn" type="button" data-pago="${id}">Quiero este curso</button>
+    <button class="btn" type="button" data-pago="${id}">Quiero este curso ${FLECHA}</button>
   </div>`;
 
 const PLANTILLAS = {
   comparativa: (id, c) => `
     <article class="columna aparece" data-theme="${id}">
-      <div class="columna__cabeza"><h3>${titulo(c)}</h3><p>${c.promesa}</p></div>
+      <div class="columna__cabeza">${ico(c.icono)}<h3>${titulo(c)}</h3><p>${c.promesa}</p></div>
       <dl class="ficha">
         <div><dt>Para ti si</dt><dd>${c.ideal}</dd></div>
         <div><dt>Trabajas</dt><dd>${c.resuelve}</dd></div>
@@ -194,12 +204,12 @@ const PLANTILLAS = {
   testimonios: (id, c) => `
     <figure class="testimonio aparece" data-theme="${id}">
       <blockquote><p>“${c.testimonio.texto}”</p></blockquote>
-      <figcaption><span class="cero cero--mini g3" aria-hidden="true"></span>
+      <figcaption><span class="chip">${ico(c.icono)}</span>
         <span><strong>${c.testimonio.quien} ${SIM}</strong>${c.testimonio.rol}, curso de ${c.nombreCorto}</span></figcaption>
     </figure>`,
   precios: (id, c) => `
-    <li><h3>${titulo(c)}</h3><p>${c.precio} USD ${SIM}</p>
-      <button class="btn btn--marca btn--chico" type="button" data-pago="${id}" aria-label="Entrar al curso de ${c.nombreCorto}">Entrar</button></li>`
+    <li><h3>${titulo(c)}</h3><p>${c.precio} <small>USD ${SIM}</small></p>
+      <button class="btn btn--chico" type="button" data-pago="${id}" aria-label="Entrar al curso de ${c.nombreCorto}">Entrar</button></li>`
 };
 
 $$('[data-lista]').forEach((nodo) => {
@@ -258,10 +268,16 @@ elegirCurso(cursoDelHash() || 'meta', { animar: false, guardar: false });
 if (cursoDelHash()) addEventListener('load', () => seccion.scrollIntoView({ behavior: 'instant' }));
 addEventListener('hashchange', () => { const id = cursoDelHash(); if (id) { elegirCurso(id, { guardar: false }); irAlCurso(); } });
 
+/* Barra: transparente arriba, cristal al bajar */
+const barra = $('.barra');
+const alBajar = () => barra.classList.toggle('con-fondo', scrollY > 20);
+addEventListener('scroll', alBajar, { passive: true });
+alBajar();
+
 /* Menú móvil */
 const menu = $('#menu');
 const menuBtn = $('.menu-btn');
-const abrirMenu = (abierto) => { menu.classList.toggle('abierto', abierto); menuBtn.setAttribute('aria-expanded', abierto); };
+const abrirMenu = (abierto) => { menu.classList.toggle('abierto', abierto); barra.classList.toggle('menu-abierto', abierto); menuBtn.setAttribute('aria-expanded', abierto); };
 menuBtn.addEventListener('click', () => abrirMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && menu.classList.contains('abierto')) { abrirMenu(false); menuBtn.focus(); }
