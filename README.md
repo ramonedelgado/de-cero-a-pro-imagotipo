@@ -2,7 +2,7 @@
 
 Maqueta en HTML, CSS y JavaScript vanilla. Una landing, una plantilla y tres pieles de color: Meta Ads, Go High Level y Agentes IA.
 
-El estilo visual sigue el de la landing de UnoSuite: barra de cristal, antetítulos con línea, palabras en degradado, panel de cristal sobre el hero, íconos de línea, filas con flecha, secciones profundas con halos y cierre centrado. Son propios de De Cero a Pro la tipografía Mohol en mayúsculas, la paleta de cada curso y las imágenes.
+La línea gráfica sale de los logos oficiales: el isotipo de seis formas que crecen, el degradado de cada curso y la idea de las formas como ventanas. La estructura sigue la landing de UnoSuite. Los titulares usan Neue Montreal en mayúsculas, la misma familia visual que los logos.
 
 ## Cómo abrirla
 
@@ -22,8 +22,9 @@ Cada curso tiene su propia dirección, útil para enviar cada anuncio a su curso
 | `styles.css` | Tokens, temas y componentes |
 | `script.js` | Contenido de los cursos (`CURSOS`), plantillas y comportamiento |
 | `prompts-imagenes.md` | Prompts para generar cada imagen |
-| `assets/fonts/` | Mohol Bold y Thin, Raleway Regular, SemiBold y Bold |
-| `assets/img/` | Placeholders ilustrados de cada curso |
+| `assets/fonts/` | Neue Montreal Thin y Bold, Raleway Light y Bold |
+| `assets/logos/` | 24 logos en SVG: marca madre y tres cursos, en apilado, horizontal e isotipo, en color y en blanco. El horizontal va en el panel del hero, los precios y el cierre |
+| `assets/img/` | Composiciones y fondos degradados en WebP. Los prompts y el uso de cada una están en `prompts-imagenes.md` |
 
 ## Dónde sustituir el copy simulado
 
@@ -37,23 +38,20 @@ Busca `[SIMULADO]` en `index.html` y `script.js`. Al confirmar un dato, cambia e
 
 Antes de publicar, borra también la línea `<meta name="robots" content="noindex">`.
 
-## Dónde van los recursos gráficos
+## Imágenes
 
-Guarda todo en `assets/img/`. Cada imagen pendiente muestra en pantalla el nombre del archivo que espera.
+Todas tienen fondo transparente, salvo los tres `fondo-*`. Se sustituyen guardando otro archivo con el mismo nombre.
 
-| Recurso | Dónde se cambia |
-|---|---|
-| Logo | `index.html`, los dos elementos `.logo` y el grupo `.s-logo` de la suite |
-| Hero del ecosistema | `index.html`, figura `.hero__imagen`: cambia el `<svg>` por un `<img>` |
-| Imágenes de curso | `script.js`, `CURSOS.<curso>.imagen`: `src` es 16:9, `movil` es 4:5. Después pon `pendiente: null` |
-| Persona en la suite | `index.html`, figura `#suite` |
+| Archivo | Dónde va | Origen |
+|---|---|---|
+| `hero-ecosistema.webp` | Hero | Imagen oficial, sin cambios |
+| `portada-meta-ads.webp`, `portada-go-high-level.webp`, `portada-agentes-ia.webp` | Portada de cada curso | Composición nueva |
+| `metodo-progresion.webp` | Cómo funciona | Composición nueva |
+| `recursos-marca.webp` y tres versiones de curso | Recursos con IA | Composición nueva |
+| `cierre-tres-rutas.webp` | Cierre | Composición nueva |
+| `fondo-*.webp` | Portadas, láminas y comparativa | Degradado exportado de los PDF de logos |
 
-### Imagen de la suite
-
-La ilustración actual cambia de color con los tokens. Una fotografía no puede hacerlo, así que tienes dos opciones:
-
-1. **Una sola foto:** cambia el `<svg>` por un `<img>`. Los botones seguirán actualizando el prompt. Borra de `actualizarTaller()` la línea que cambia el `viewBox`.
-2. **Una foto por paleta y formato:** genera las ocho versiones, usa un `<img id="suite-img">` y cambia su `src` dentro de `actualizarTaller()`, en lugar de la línea del `viewBox`.
+Las composiciones nuevas usan la persona, el interior y el símbolo del PSD del hero. Confirma que las licencias de ambas fotos cubren uso web y publicitario.
 
 ## Cómo cambiar el color de un curso
 
@@ -61,18 +59,27 @@ Edita su bloque en `styles.css` y nada más. Por ejemplo:
 
 ```css
 [data-theme="meta"] {
-  --azul: #0866FF;
-  --azul-profundo: #003A8C;
-  --cian: #00C2FF;
+  --c-principal: #0050FF;
+  --c-cta: #0024FF;
+  --c-cta-2: #0060FF;
+  --c-malla: url("assets/img/fondo-meta-ads.webp");
   ...
 }
 ```
 
-Los componentes solo leen las variables `--c-*`, por lo que el cambio llega a botones, tarjetas, fondos, pestañas, acordeones e ilustración de la suite. Las imágenes de `assets/img/` son archivos independientes: genera una versión nueva con el prompt correspondiente.
+| Curso | Degradado del isotipo | Esquinas del fondo |
+|---|---|---|
+| Meta Ads | `#0024FF` a `#00B6FF` | cian, violeta, azul y azul noche |
+| Go High Level | `#00CAFF` a `#93FF16` | verde profundo, lima y azul |
+| Agentes IA | `#FFAA3F` a `#EA7150` | óxido, coral, ámbar y café |
+
+Los componentes solo leen las variables `--c-*`. El degradado de los isotipos está en `index.html` (`#d-meta`, `#d-ghl`, `#d-ia`). Las imágenes son archivos independientes.
+
+`--c-malla` es el fondo degradado y `--c-velo` es el color que lo oscurece para leer texto blanco encima.
 
 El degradado del botón va de `--c-cta` a `--c-cta-2`. La línea superior y las palabras destacadas usan `--c-degradado`. Los íconos y antetítulos usan `--c-etiqueta`.
 
-Revisa siempre `--c-cta-texto` sobre los dos colores del botón. Deben tener un contraste mínimo de 4.5:1. Por eso Go High Level usa botón amarillo con texto verde oscuro, y Agentes IA usa terracota con texto blanco: el blanco sobre `#1FA855` o `#D97757` no alcanza ese mínimo.
+Revisa siempre `--c-cta-texto` sobre los dos colores del botón. Deben tener un contraste mínimo de 4.5:1. Por eso Go High Level y Agentes IA llevan texto oscuro en el botón: el blanco no se lee sobre lima, celeste o ámbar.
 
 ### Añadir un cuarto curso
 
@@ -83,7 +90,7 @@ Revisa siempre `--c-cta-texto` sobre los dos colores del botón. Deben tener un 
 
 ## Cómo cambiar un ícono
 
-Los íconos son símbolos SVG al inicio de `index.html`, con nombres como `i-megafono` o `i-embudo`. En `script.js`, los campos `icono` e `iconos` de cada curso eligen cuál se usa: escribe el nombre sin `i-`.
+Los íconos son símbolos SVG al inicio de `index.html`, con nombres como `i-diana` o `i-chat`. En `script.js`, el campo `iconos` de cada curso elige cuál se usa: escribe el nombre sin `i-`.
 
 ## Cómo ajustar los titulares
 
@@ -101,8 +108,8 @@ Los titulares se muestran en mayúsculas con `text-transform: uppercase`. Escrib
 
 ## Recursos recibidos y faltantes
 
-- **Tipografía:** los titulares usan Mohol Thin, con Bold para las palabras clave. Los textos usan Raleway.
-- **Cifras en Raleway:** el 7 de Mohol tiene el borde derecho recto y parece cortado. Por eso los precios usan Raleway.
-- **Logos y gráficos de marca:** no llegaron. El logotipo es provisional y está escrito en Mohol. El motivo del cero que gana peso es una propuesta de esta maqueta.
-- **Licencia de Mohol:** confirma que cubre uso web antes de publicar.
-- **Peso de las fuentes:** suman unos 715 KB. Conviértelas a WOFF2 antes de publicar para acelerar la carga en móvil.
+- **Tipografía:** los titulares usan Neue Montreal Thin, con Bold para las palabras clave. Los textos usan Raleway Light, con Bold para botones, etiquetas y precios.
+- **Logos:** oficiales, convertidos a SVG desde los PDF. El logo dice “Agente I.A.” y los textos de la página dicen “Agentes IA”: conviene unificarlo.
+- **Fotos de banco:** las portadas de Meta Ads y Agentes IA usan fotos de ciudad y de red. Confirma que su licencia cubre uso web.
+- **Licencia de Neue Montreal:** es una fuente comercial de Pangram Pangram. Confirma que cubre uso web antes de publicar.
+- **Peso de las fuentes:** suman unos 580 KB. Conviértelas a WOFF2 antes de publicar para acelerar la carga en móvil.

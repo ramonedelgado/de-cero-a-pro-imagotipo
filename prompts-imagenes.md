@@ -1,192 +1,79 @@
 # Prompts de imágenes · De Cero a Pro
 
-Prompts reutilizables para Nano Banana 3 o GPT. Cada uno se copia completo y funciona por separado.
+La página ya tiene todas sus imágenes. Estos prompts sirven para crear variantes con otras personas, espacios o formatos, dentro de la misma línea gráfica.
 
 ## Cómo usarlos
 
-1. Genera primero el **hero de Meta Ads** (imagen 2). Cuando te guste, adjúntalo como referencia de estilo en los demás. Así los tres cursos se ven como una sola familia.
-2. Si el modelo permite elegir la proporción, selecciónala también en la interfaz. No dependas solo del texto.
-3. Exporta en WebP con el nombre indicado y guarda el archivo en `assets/img/`.
-4. Revisa que no aparezcan letras, números ni logos inventados. Si aparecen, pide: "Elimina todo el texto y los símbolos parecidos a letras. Conserva el resto igual".
+1. Adjunta siempre dos referencias: `assets/img/hero-ecosistema.webp` y el isotipo del curso, en `assets/logos/`.
+2. Pide fondo transparente. Si el modelo no lo permite, pide fondo blanco liso y recórtalo.
+3. Guarda el resultado en WebP con el nombre del archivo que quieras sustituir, en `assets/img/`.
+4. Si el modelo deforma las seis formas, genera la persona y el interior por separado. Después móntalos sobre el isotipo en Photoshop.
 
-| # | Archivo | Proporción | Tamaño | Dónde va |
-|---|---|---|---|---|
-| 1 | `hero-ecosistema-16x9.webp` | 16:9 | 1920×1080 | Hero principal |
-| 2 | `hero-meta-ads-16x9.webp` | 16:9 | 1920×1080 | Portada Meta Ads, escritorio |
-| 3 | `hero-go-high-level-16x9.webp` | 16:9 | 1920×1080 | Portada Go High Level, escritorio |
-| 4 | `hero-agentes-ia-16x9.webp` | 16:9 | 1920×1080 | Portada Agentes IA, escritorio |
-| 5 | `tarjeta-meta-ads-4x5.webp` | 4:5 | 1080×1350 | Portada Meta Ads, móvil, y anuncios |
-| 6 | `tarjeta-go-high-level-4x5.webp` | 4:5 | 1080×1350 | Portada Go High Level, móvil, y anuncios |
-| 7 | `tarjeta-agentes-ia-4x5.webp` | 4:5 | 1080×1350 | Portada Agentes IA, móvil, y anuncios |
-| 8 | `fondo-meta-ads.webp` | 16:9 | 2400×1350 | Fondo libre: anuncios, presentaciones |
-| 9 | `fondo-go-high-level.webp` | 16:9 | 2400×1350 | Fondo libre |
-| 10 | `fondo-agentes-ia.webp` | 16:9 | 2400×1350 | Fondo libre |
-| 11 | `fondo-marca-madre.webp` | 16:9 | 2400×1350 | Fondo libre |
-| 12 | `persona-suite-16x9.webp` y `persona-suite-4x5.webp` | 16:9 y 4:5 | 1920×1080 y 1080×1350 | Recursos generados con IA |
+## Dónde está cada imagen
 
----
+| Archivo | Sección | Origen |
+|---|---|---|
+| `hero-ecosistema.webp` | Hero | Imagen oficial |
+| `portada-meta-ads.webp` | Portada de Meta Ads | Composición con la foto de ciudad azul |
+| `portada-go-high-level.webp` | Portada de Go High Level | Composición con el interior de madera |
+| `portada-agentes-ia.webp` | Portada de Agentes IA | Composición con la foto de la red de puntos |
+| `metodo-progresion.webp` | Cómo funciona | Imagen oficial de las once formas, con un retoque mínimo en el agua |
+| `recursos-*.webp` | Recursos con IA | Composiciones |
+| `faq-acompanamiento.webp` | Preguntas frecuentes | Imagen oficial de la pareja con tableta |
+| `cierre-horizonte.webp` | Cierre | Imagen oficial de la ejecutiva frente a la ciudad |
+
+## La regla de la marca
+
+Seis formas verticales crecen de izquierda a derecha, de una línea fina a una forma llena. Son ventanas hacia un mismo espacio. La persona o el objeto queda delante y rompe el borde de las formas.
 
 ## Hero del ecosistema
 
-### 1. `hero-ecosistema-16x9.webp`
-
 ```text
-Render 3D editorial en formato 16:9. Cinco formas ovaladas verticales, parecidas a un cero, alineadas de izquierda a derecha y ligeramente superpuestas. La primera es un aro muy delgado, como un alambre. Cada forma siguiente tiene un trazo más grueso, hasta que la última es un óvalo sólido y lleno. Representan el avance de principiante a profesional.
-Paleta estricta: grafito #16181D para las formas, gris suave #F4F5F7 para el fondo y blanco #FFFFFF para los brillos. Ningún otro color.
-Material mate satinado, luz de estudio suave desde arriba a la izquierda, sombras discretas sobre un fondo continuo.
-Composición: las formas ocupan la franja central. Deja espacio negativo limpio arriba y abajo para el titular.
-Sin texto dentro de la imagen. Sin letras, números, logos ni marcas de agua.
+Composición publicitaria vertical, proporción 4:5, fondo transparente. Usa las seis formas verticales del isotipo adjunto, sin cambiar su silueta ni su orden. Dentro de las formas se ve, de manera continua, un interior moderno de madera curva con líneas de luz cálida.
+Delante, recortado con precisión, un profesional de medio cuerpo sonríe y sostiene una tableta. Ropa en tonos neutros. La cintura se desvanece suavemente hacia blanco.
+Luz natural suave, fotografía editorial realista. Sin texto, letras ni logos añadidos.
 ```
 
----
+## Portada de Meta Ads
 
-## Hero de cada curso, 16:9
-
-La landing coloca el titular sobre el lado izquierdo. El 45 % izquierdo debe quedar oscuro y vacío.
-
-### 2. `hero-meta-ads-16x9.webp`
+Sustituye a `portada-meta-ads.webp` (1400×1500).
 
 ```text
-Render 3D premium en formato 16:9, estilo anuncio de tecnología. Un teléfono flotante, ligeramente inclinado, muestra un anuncio abstracto hecho solo con bloques de color, sin palabras. Detrás, una curva luminosa asciende de izquierda a derecha. Alrededor flotan dos tarjetas pequeñas: una con barras que crecen y otra con una cuadrícula de puntos que representa una audiencia. Al fondo, aros ovalados concéntricos que pasan de un trazo fino a uno grueso.
-Paleta estricta: azul #0866FF, azul profundo #003A8C para el fondo, cian #00C2FF para los detalles de luz y #F0F4FF para las superficies claras. Ningún otro color.
-Luz suave de estudio, sombras discretas, materiales mate con bordes redondeados.
-Composición: todos los objetos en el 55 % derecho. El 45 % izquierdo es espacio negativo limpio en azul profundo #003A8C para colocar un titular blanco.
-Sin texto dentro de la imagen. Sin letras, números, logos ni marcas de agua.
+Composición publicitaria, proporción 14:15, fondo transparente. Usa las seis formas verticales del isotipo adjunto, sin cambiar su silueta ni su orden, alineadas a la derecha. Dentro de las formas se ve una ciudad moderna al anochecer, teñida con un degradado de azul eléctrico #0024FF a cian #00B6FF.
+Una emprendedora de medio cuerpo mira hacia arriba y sonríe. Junto a ella flota una tarjeta blanca con una gráfica de barras ascendente, sin cifras.
+Luz de estudio suave, sombras discretas, fotografía realista. La persona conserva su color natural. Sin texto, letras ni logos añadidos.
 ```
 
-### 3. `hero-go-high-level-16x9.webp`
+## Portada de Go High Level
+
+Sustituye a `portada-go-high-level.webp` (1400×1500).
 
 ```text
-Render 3D premium en formato 16:9, estilo anuncio de tecnología. Tres columnas flotantes de un tablero de ventas, con tarjetas vacías que avanzan de una columna a la siguiente. Conectados por una línea punteada, una burbuja de chat y un calendario abstracto, sin palabras ni cifras. Al fondo, aros ovalados concéntricos que pasan de un trazo fino a uno grueso.
-Paleta estricta: verde #1FA855, lima #A6E22E, amarillo #FFC400 para los puntos de atención, verde oscuro #0B3D1E para el fondo y #F4FBEE para las superficies claras. Ningún otro color.
-Luz suave de estudio, sombras discretas, materiales mate con bordes redondeados.
-Composición: todos los objetos en el 55 % derecho. El 45 % izquierdo es espacio negativo limpio en verde oscuro #0B3D1E para colocar un titular blanco.
-Sin texto dentro de la imagen. Sin letras, números, logos ni marcas de agua.
+Composición publicitaria, proporción 14:15, fondo transparente. Usa las seis formas verticales del isotipo adjunto, sin cambiar su silueta ni su orden, alineadas a la derecha. Dentro de las formas se ve un interior moderno de madera curva, teñido con un degradado de celeste #00CAFF a lima #93FF16.
+Primer plano de unas manos que usan un teléfono. El teléfono sale por el borde de la forma más grande. Cerca flotan dos tarjetas blancas: un calendario y un tablero de tres columnas, sin texto.
+Luz de estudio suave, sombras discretas, fotografía realista. La persona conserva su color natural. Sin texto, letras ni logos añadidos.
 ```
 
-### 4. `hero-agentes-ia-16x9.webp`
+## Portada de Agentes IA
+
+Sustituye a `portada-agentes-ia.webp` (1400×1500).
 
 ```text
-Render 3D premium en formato 16:9, estilo anuncio de tecnología. Un núcleo ovalado central, cálido y de bordes suaves, con un aro claro en su interior. Cuatro líneas curvas lo conectan con objetos flotantes: una burbuja de chat, una tarjeta con una línea de datos, una lista de tareas abstracta y una onda de voz. Al fondo, aros ovalados concéntricos que pasan de un trazo fino a uno grueso. Sin robots, cerebros ni caras.
-Paleta estricta: naranja #D97757, terracota #B85C38, crema #FBF3EC para las superficies claras y café #3D2A20 para el fondo. Ningún otro color.
-Luz cálida de estudio, sombras discretas, materiales mate parecidos a cerámica.
-Composición: todos los objetos en el 55 % derecho. El 45 % izquierdo es espacio negativo limpio en café #3D2A20 para colocar un titular blanco.
-Sin texto dentro de la imagen. Sin letras, números, logos ni marcas de agua.
+Composición publicitaria, proporción 14:15, fondo transparente. Usa las seis formas verticales del isotipo adjunto, sin cambiar su silueta ni su orden, alineadas a la derecha. Dentro de las formas se ve una red de puntos y líneas de luz, teñida con un degradado de ámbar #FFAA3F a coral #EA7150.
+Una persona trabaja de perfil frente a una laptop, con expresión tranquila. Cerca flotan dos burbujas de chat hechas solo con barras, sin texto.
+Luz de estudio suave, sombras discretas, fotografía realista. La persona conserva su color natural. Sin texto, letras ni logos añadidos.
 ```
 
----
+## Fondos degradados
 
-## Tarjeta de cada curso, 4:5
-
-En móvil el titular va sobre la parte baja, así que el tercio inferior debe quedar oscuro y vacío.
-
-### 5. `tarjeta-meta-ads-4x5.webp`
+Los tres fondos oficiales ya están en `assets/img/`. Para otros formatos:
 
 ```text
-Render 3D premium en formato vertical 4:5. Un teléfono flotante, ligeramente inclinado, con un anuncio abstracto hecho de bloques de color. Detrás, una curva luminosa ascendente. A los lados, una tarjeta con barras y otra con una cuadrícula de puntos. Aros ovalados concéntricos al fondo.
-Paleta estricta: azul #0866FF, azul profundo #003A8C para el fondo, cian #00C2FF y #F0F4FF. Ningún otro color.
-Composición: objetos centrados en los dos tercios superiores, con margen a ambos lados. El tercio inferior es espacio negativo limpio en azul profundo #003A8C para el titular.
-Luz suave de estudio, sombras discretas.
-Sin texto dentro de la imagen. Sin letras, números, logos ni marcas de agua.
+Fondo abstracto en proporción 16:9, malla de degradado muy suave con un color en cada esquina: [COLORES]. Transiciones amplias, sin formas, sin ruido, sin texto.
 ```
 
-### 6. `tarjeta-go-high-level-4x5.webp`
-
-```text
-Render 3D premium en formato vertical 4:5. Tres columnas flotantes de un tablero de ventas con tarjetas vacías, conectadas por una línea punteada a una burbuja de chat y a un calendario abstracto. Aros ovalados concéntricos al fondo.
-Paleta estricta: verde #1FA855, lima #A6E22E, amarillo #FFC400, verde oscuro #0B3D1E para el fondo y #F4FBEE. Ningún otro color.
-Composición: objetos centrados en los dos tercios superiores, con margen a ambos lados. El tercio inferior es espacio negativo limpio en verde oscuro #0B3D1E para el titular.
-Luz suave de estudio, sombras discretas.
-Sin texto dentro de la imagen. Sin letras, números, logos ni marcas de agua.
-```
-
-### 7. `tarjeta-agentes-ia-4x5.webp`
-
-```text
-Render 3D premium en formato vertical 4:5. Un núcleo ovalado central con un aro claro en su interior, conectado por líneas curvas a una burbuja de chat, una tarjeta de datos, una lista de tareas abstracta y una onda de voz. Aros ovalados concéntricos al fondo. Sin robots, cerebros ni caras.
-Paleta estricta: naranja #D97757, terracota #B85C38, crema #FBF3EC y café #3D2A20 para el fondo. Ningún otro color.
-Composición: objetos centrados en los dos tercios superiores, con margen a ambos lados. El tercio inferior es espacio negativo limpio en café #3D2A20 para el titular.
-Luz cálida de estudio, sombras discretas.
-Sin texto dentro de la imagen. Sin letras, números, logos ni marcas de agua.
-```
-
----
-
-## Fondo abstracto de cada paleta
-
-La landing no los necesita para funcionar. Sirven para anuncios, portadas de módulo y presentaciones.
-
-### 8. `fondo-meta-ads.webp`
-
-```text
-Fondo abstracto en formato 16:9. Aros ovalados concéntricos muy amplios, recortados por el borde derecho, que pasan de un trazo muy fino a uno grueso. Degradado suave entre azul profundo #003A8C y azul #0866FF, con un solo reflejo cian #00C2FF.
-Paleta estricta: solo esos tres colores.
-Composición: detalle en el tercio derecho. Los dos tercios izquierdos son espacio negativo limpio para el titular. Contraste bajo y sin ruido.
-Sin texto dentro de la imagen. Sin letras, números, logos ni marcas de agua.
-```
-
-### 9. `fondo-go-high-level.webp`
-
-```text
-Fondo abstracto en formato 16:9. Aros ovalados concéntricos muy amplios, recortados por el borde derecho, que pasan de un trazo muy fino a uno grueso. Base verde oscuro #0B3D1E con transición suave a verde #1FA855, aros en lima #A6E22E y un solo reflejo amarillo #FFC400.
-Paleta estricta: solo esos cuatro colores.
-Composición: detalle en el tercio derecho. Los dos tercios izquierdos son espacio negativo limpio para el titular. Contraste bajo y sin ruido.
-Sin texto dentro de la imagen. Sin letras, números, logos ni marcas de agua.
-```
-
-### 10. `fondo-agentes-ia.webp`
-
-```text
-Fondo abstracto en formato 16:9. Aros ovalados concéntricos muy amplios, recortados por el borde derecho, que pasan de un trazo muy fino a uno grueso. Base crema #FBF3EC, aros en naranja #D97757 y terracota #B85C38, textura muy sutil de papel.
-Paleta estricta: solo esos tres colores.
-Composición: detalle en el tercio derecho. Los dos tercios izquierdos son espacio negativo limpio en crema para un titular en café #3D2A20.
-Sin texto dentro de la imagen. Sin letras, números, logos ni marcas de agua.
-```
-
-### 11. `fondo-marca-madre.webp`
-
-```text
-Fondo abstracto en formato 16:9. Aros ovalados concéntricos muy amplios, recortados por el borde derecho, que pasan de un trazo muy fino a uno grueso. Base gris suave #F4F5F7, aros en grafito #16181D y brillos en blanco #FFFFFF.
-Paleta estricta: solo esos tres tonos neutros.
-Composición: detalle en el tercio derecho. Los dos tercios izquierdos son espacio negativo limpio para el titular.
-Sin texto dentro de la imagen. Sin letras, números, logos ni marcas de agua.
-```
-
----
-
-## Persona en la suite, rodeada por el logo
-
-### 12. `persona-suite-16x9.webp` y `persona-suite-4x5.webp`
-
-Adjunta el **logo oficial** como imagen de referencia. Si vas a usar una foto de una persona real, adjúntala solo con su autorización.
-
-```text
-Fotografía editorial realista en formato [16:9 | 4:5]. Una persona profesional trabaja sentada frente a su laptop en una suite u oficina moderna, con ventanales amplios y la ciudad desenfocada al fondo. Expresión tranquila y segura, ropa de color liso.
-A su alrededor flotan paneles gráficos translúcidos sin palabras: una gráfica de barras, una burbuja de chat, un botón de reproducción y una lista de tareas. Detrás, un gran aro ovalado de luz enmarca su silueta.
-El logo adjunto aparece una vez en la pared, en tamaño grande y perspectiva correcta, y otra vez como un panel flotante pequeño. Reproduce el logo exactamente como está en la referencia, sin cambiar letras, proporciones ni color.
-Paleta estricta: [PALETA]. La piel y la luz natural conservan su tono real.
-Composición: [16:9: persona a la derecha del centro y espacio negativo a la izquierda para el titular | 4:5: persona centrada y espacio negativo en el tercio superior para el titular].
-Luz natural suave, lente de 50 mm, poca profundidad de campo.
-Sin texto dentro de la imagen, con la única excepción del logo adjunto. Sin otras letras, números, logos ni marcas de agua.
-```
-
-Sustituye `[PALETA]` por una de estas líneas:
-
-- **Marca madre:** grafito #16181D, blanco #FFFFFF y gris suave #F4F5F7
-- **Meta Ads:** azul #0866FF, azul profundo #003A8C, cian #00C2FF y fondo #F0F4FF
-- **Go High Level:** verde #1FA855, lima #A6E22E, amarillo #FFC400, verde oscuro #0B3D1E y fondo #F4FBEE
-- **Agentes IA:** naranja #D97757, terracota #B85C38, crema #FBF3EC y café #3D2A20
-
-**Si el logo sale deformado:** genera la escena con la pared y un panel vacíos, y coloca después el logo original en un editor. Es la opción más segura para una pieza final.
-
----
-
-## Para adaptar una imagen que ya te gusta
-
-```text
-Usa la imagen adjunta como base. Conserva la composición, la luz y los objetos. Cambia únicamente la paleta a: [PALETA]. Sin texto dentro de la imagen.
-```
-
-```text
-Usa la imagen adjunta como base. Recomponla en formato 4:5: mantén el objeto principal completo en los dos tercios superiores y deja el tercio inferior como espacio negativo limpio. Conserva paleta, luz y materiales. Sin texto dentro de la imagen.
-```
+| Curso | [COLORES] |
+|---|---|
+| Meta Ads | cian #00FFFF, violeta #3300DD, azul #0050FF y azul noche #00001E |
+| Go High Level | verde profundo #005500, lima #A8F000 y azul #004499 |
+| Agentes IA | óxido #7F3500, coral #FF7A5C, ámbar #FFB040 y café #3D2000 |

@@ -15,15 +15,10 @@ const CURSOS = {
     hash: 'meta-ads',
     nombre: ['Meta', 'Ads'],
     nombreCorto: 'Meta Ads',
-    icono: 'megafono',
+    logo: 'assets/logos/logo-meta',
     iconos: { beneficios: ['diana', 'usuarios', 'imagen', 'grafica'], temario: ['capas', 'usuarios', 'imagen', 'nodos', 'sube'] },
     promesa: 'Crea campañas que venden y entiende cada número antes de invertir más.',
-    /* IMÁGENES PENDIENTES: hero-meta-ads-16x9.webp y tarjeta-meta-ads-4x5.webp
-       Prompts completos en prompts-imagenes.md, imágenes 2 y 5. Versión corta:
-       "Render 3D premium, teléfono con anuncio abstracto y curva ascendente, azul #0866FF,
-       #003A8C y cian #00C2FF, sujeto a la derecha, 45 % izquierdo vacío para titular, sin texto."
-       Al sustituir: cambiar src/movil y poner pendiente: null */
-    imagen: { src: 'assets/img/hero-meta-ads-16x9.svg', movil: 'assets/img/tarjeta-meta-ads-4x5.svg', alt: 'Ilustración de un anuncio en el teléfono con una curva de resultados que sube', pendiente: ['hero-meta-ads-16x9.webp', 'tarjeta-meta-ads-4x5.webp'] },
+    imagen: { src: 'assets/img/portada-meta-ads.webp', alt: 'Un profesional sonríe junto a una gráfica que sube. Detrás, las formas del logo dejan ver una ciudad en azul' },
     duracion: '6 semanas [SIMULADO]',
     nivel: 'Desde cero [SIMULADO]',
     precio: '$197',
@@ -47,21 +42,17 @@ const CURSOS = {
     ideal: 'Necesitas más prospectos y ventas',
     resuelve: 'Campañas, creativos y medición',
     testimonio: { texto: 'Por fin entiendo por qué un anuncio funciona y otro no. Ahora reviso mis campañas con una lista y tomo decisiones sin adivinar.', quien: 'Mariana R.', rol: 'Tienda en línea' },
-    paleta: 'azul #0866FF, azul profundo #003A8C, cian #00C2FF y fondo #F0F4FF'
+    paleta: 'azul eléctrico #0024FF a cian #00B6FF, con violeta #3300DD y azul noche #00001E en el fondo'
   },
 
   ghl: {
     hash: 'go-high-level',
     nombre: ['Go', 'High Level'],
     nombreCorto: 'Go High Level',
-    icono: 'embudo',
+    logo: 'assets/logos/logo-ghl',
     iconos: { beneficios: ['usuarios', 'plantilla', 'chat', 'calendario'], temario: ['ajustes', 'plantilla', 'rayo', 'chat', 'grafica'] },
     promesa: 'Reúne prospectos, citas y mensajes en un sistema que da seguimiento por ti.',
-    /* IMÁGENES PENDIENTES: hero-go-high-level-16x9.webp y tarjeta-go-high-level-4x5.webp
-       Prompts completos en prompts-imagenes.md, imágenes 3 y 6. Versión corta:
-       "Render 3D premium, tablero de embudo con chat y calendario conectados, verde #1FA855,
-       lima #A6E22E, amarillo #FFC400 sobre #0B3D1E, 45 % izquierdo vacío para titular, sin texto." */
-    imagen: { src: 'assets/img/hero-go-high-level-16x9.svg', movil: 'assets/img/tarjeta-go-high-level-4x5.svg', alt: 'Ilustración de un embudo de prospectos conectado con un chat y un calendario', pendiente: ['hero-go-high-level-16x9.webp', 'tarjeta-go-high-level-4x5.webp'] },
+    imagen: { src: 'assets/img/portada-go-high-level.webp', alt: 'Unas manos usan una tableta que sale de las formas del logo en verde, con un calendario y un tablero de etapas' },
     duracion: '8 semanas [SIMULADO]',
     nivel: 'Principiante a intermedio [SIMULADO]',
     precio: '$247',
@@ -85,21 +76,17 @@ const CURSOS = {
     ideal: 'Tienes prospectos y se enfrían',
     resuelve: 'CRM, embudos y seguimiento',
     testimonio: { texto: 'Antes tenía los contactos repartidos en tres lugares. Ahora abro un solo tablero y sé a quién le toca respuesta.', quien: 'Andrés M.', rol: 'Agencia de servicios' },
-    paleta: 'verde #1FA855, lima #A6E22E, amarillo #FFC400, verde oscuro #0B3D1E y fondo #F4FBEE'
+    paleta: 'celeste #00CAFF a lima #93FF16, con verde profundo #005500 y azul #004499 en el fondo'
   },
 
   ia: {
     hash: 'agentes-ia',
     nombre: ['Agentes', 'IA'],
     nombreCorto: 'Agentes IA',
-    icono: 'agente',
+    logo: 'assets/logos/logo-ia',
     iconos: { beneficios: ['reloj', 'sube', 'texto', 'nodos'], temario: ['agente', 'texto', 'chat', 'imagen', 'nodos'] },
     promesa: 'Construye asistentes que atienden, venden y crean contenido con tus propias reglas.',
-    /* IMÁGENES PENDIENTES: hero-agentes-ia-16x9.webp y tarjeta-agentes-ia-4x5.webp
-       Prompts completos en prompts-imagenes.md, imágenes 4 y 7. Versión corta:
-       "Render 3D premium, núcleo ovalado conectado a chat, datos, tareas y voz, naranja #D97757,
-       terracota #B85C38, crema #FBF3EC sobre #3D2A20, 45 % izquierdo vacío para titular, sin texto." */
-    imagen: { src: 'assets/img/hero-agentes-ia-16x9.svg', movil: 'assets/img/tarjeta-agentes-ia-4x5.svg', alt: 'Ilustración de un agente central conectado a un chat, datos, tareas y voz', pendiente: ['hero-agentes-ia-16x9.webp', 'tarjeta-agentes-ia-4x5.webp'] },
+    imagen: { src: 'assets/img/portada-agentes-ia.webp', alt: 'Las formas del logo en naranja dejan ver una red de puntos conectados, con dos mensajes de chat y una gráfica' },
     duracion: '6 semanas [SIMULADO]',
     nivel: 'Desde cero, sin programar [SIMULADO]',
     precio: '$247',
@@ -123,7 +110,7 @@ const CURSOS = {
     ideal: 'Repites tareas y respuestas',
     resuelve: 'Atención, ventas y contenido',
     testimonio: { texto: 'Empecé con un agente para dudas frecuentes. Lo que más me sirvió fue aprender a ponerle límites y probarlo antes de usarlo.', quien: 'Lucía P.', rol: 'Consultora' },
-    paleta: 'naranja #D97757, terracota #B85C38, crema #FBF3EC y café #3D2A20'
+    paleta: 'ámbar #FFAA3F a coral #EA7150, con óxido #7F3500 y café #3D2000 en el fondo'
   }
 };
 
@@ -136,20 +123,16 @@ const titulo = (c) => `${c.nombre[0]} <b>${c.nombre[1]}</b>`;
 /* Íconos de línea: los símbolos #i-… están al inicio de index.html */
 const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const FLECHA = ico('flecha');
+/* Isotipo con el degradado del curso (lo toma de data-theme) */
+const SIMBOLO = '<svg class="simbolo" viewBox="0 0 300 394" aria-hidden="true"><use href="#simbolo"/></svg>';
 const ids = Object.keys(CURSOS);
 const lista = (items) => `<ul class="lista">${items.map((i) => `<li>${t(i)}</li>`).join('')}</ul>`;
 
 const plantillaDetalle = (id, c) => `
   <div class="portada">
-    <figure class="medio portada__imagen">
-      <picture>
-        <source media="(min-width: 700px)" srcset="${c.imagen.src}">
-        <img src="${c.imagen.movil}" alt="${c.imagen.alt}" width="768" height="960">
-      </picture>
-      ${c.imagen.pendiente ? `<figcaption>Imagen pendiente: <span class="solo-ancho">${c.imagen.pendiente[0]}</span><span class="solo-movil">${c.imagen.pendiente[1]}</span></figcaption>` : ''}
-    </figure>
+    <figure class="portada__imagen"><img src="${c.imagen.src}" alt="${c.imagen.alt}" width="1400" height="1500"></figure>
     <div class="portada__texto">
-      <p class="antetitulo">Curso en video</p>
+      <img class="portada__logo" src="${c.logo}-horizontal-blanco.svg" alt="" width="851" height="151">
       <h3>De Cero a Pro en <b>${c.nombreCorto}</b></h3>
       <p class="portada__promesa">${c.promesa}</p>
       <dl class="datos">
@@ -188,7 +171,8 @@ const plantillaDetalle = (id, c) => `
 const PLANTILLAS = {
   comparativa: (id, c) => `
     <article class="columna aparece" data-theme="${id}">
-      <div class="columna__cabeza">${ico(c.icono)}<h3>${titulo(c)}</h3><p>${c.promesa}</p></div>
+      <div class="columna__marca"><img src="${c.logo}-apilado-blanco.svg" alt="" height="299"></div>
+      <div class="columna__cabeza"><h3>${titulo(c)}</h3><p>${c.promesa}</p></div>
       <dl class="ficha">
         <div><dt>Para ti si</dt><dd>${c.ideal}</dd></div>
         <div><dt>Trabajas</dt><dd>${c.resuelve}</dd></div>
@@ -204,11 +188,11 @@ const PLANTILLAS = {
   testimonios: (id, c) => `
     <figure class="testimonio aparece" data-theme="${id}">
       <blockquote><p>“${c.testimonio.texto}”</p></blockquote>
-      <figcaption><span class="chip">${ico(c.icono)}</span>
+      <figcaption>${SIMBOLO}
         <span><strong>${c.testimonio.quien} ${SIM}</strong>${c.testimonio.rol}, curso de ${c.nombreCorto}</span></figcaption>
     </figure>`,
   precios: (id, c) => `
-    <li><h3>${titulo(c)}</h3><p>${c.precio} <small>USD ${SIM}</small></p>
+    <li data-theme="${id}"><h3><img src="${c.logo}-horizontal.svg" alt="${c.nombreCorto} De Cero a Pro" width="851" height="151"></h3><p>${c.precio} <small>USD ${SIM}</small></p>
       <button class="btn btn--chico" type="button" data-pago="${id}" aria-label="Entrar al curso de ${c.nombreCorto}">Entrar</button></li>`
 };
 
@@ -315,17 +299,16 @@ document.addEventListener('click', (e) => {
 
 /* Recursos con IA: paleta y formato reescriben la imagen y el prompt */
 const suite = $('#suite');
-const PALETA_MARCA = 'grafito #16181D, blanco #FFFFFF y gris suave #F4F5F7';
+const PALETA_MARCA = 'negro #161616, gris #2D2D2D y blanco #F7F7F7, con madera y luz cálida dentro de las formas';
 function actualizarTaller() {
   const paleta = $('input[name="paleta"]:checked').value;
   const formato = $('input[name="formato"]:checked').value;
   const c = CURSOS[paleta];
   if (c) suite.dataset.theme = paleta; else delete suite.dataset.theme;
   suite.dataset.formato = formato;
-  $('svg', suite).setAttribute('viewBox', formato === '16:9' ? '0 0 1600 900' : '404 -40 800 1000');
-  $('#suite-archivo').textContent = `persona-suite-${formato.replace(':', 'x')}.webp`;
+  $('img', suite).src = `assets/img/recursos-${c ? c.hash : 'marca'}.webp`;
   const espacio = formato === '16:9' ? 'espacio negativo a la izquierda' : 'espacio negativo en el tercio superior';
-  $('#prompt-texto').textContent = `Fotografía editorial en formato ${formato} de una persona profesional en una suite moderna con ventanales, sentada frente a su laptop y rodeada por paneles gráficos flotantes y el logo adjunto. Paleta estricta: ${c ? c.paleta : PALETA_MARCA}. Luz natural suave, ${espacio} para el titular, sin texto dentro de la imagen salvo el logo adjunto.`;
+  $('#prompt-texto').textContent = `Composición publicitaria en formato ${formato}. Un profesional recortado, de medio cuerpo, sonríe con una tableta. Detrás, las seis formas verticales del isotipo adjunto, de fina a llena, funcionan como ventanas hacia un interior moderno de madera curva. Colores: ${c ? c.paleta : PALETA_MARCA}. Luz suave, ${espacio} para el titular, sin texto dentro de la imagen.`;
 }
 $$('.taller input').forEach((i) => i.addEventListener('change', actualizarTaller));
 actualizarTaller();
@@ -352,7 +335,4 @@ if ('IntersectionObserver' in window) {
 }
 
 /* Precarga de las imágenes de los otros cursos para que el cambio sea inmediato */
-addEventListener('load', () => {
-  const campo = matchMedia('(min-width: 700px)').matches ? 'src' : 'movil';
-  ids.forEach((id) => { new Image().src = CURSOS[id].imagen[campo]; });
-});
+addEventListener('load', () => ids.forEach((id) => { new Image().src = CURSOS[id].imagen.src; }));
