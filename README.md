@@ -33,16 +33,18 @@ Esta rama solo cambia el imagotipo. El de barras crecientes se leía como una on
 - `Logo De Cero a Pro Imagotipo.pdf`: cuadrado redondeado con una píldora diagonal calada.
 - `Logo De Cero a Pro FORMs.pdf`: píldora fina, círculo y píldora gruesa.
 
-Después, cada curso recibió su propio imagotipo. Los tres son dibujos propios que evocan la herramienta: no son el logo de Meta, las flechas oficiales de HighLevel ni la mascota de Claude Code. Usar esas marcas en el logo de un curso de pago puede dar a entender respaldo de esas empresas. Si Luis consigue permiso y los archivos oficiales, basta con cambiar el `d` del trazo correspondiente.
+Después, cada curso recibió su propio imagotipo, entregado por Luis en `Logo De Cero a Pro Sub Marcas.pdf`. Van con sus colores originales; en fondos oscuros pasan a blanco.
+
+> **Ojo con las marcas:** el símbolo de Meta, las flechas de HighLevel y la mascota de Claude Code pertenecen a Meta, HighLevel y Anthropic. Antes de publicar la landing de verdad, conviene confirmar que su uso cumple las reglas de marca de cada empresa (programas de partners o afiliados) o tener su permiso.
 
 Todo está aplicado en toda la landing. La estructura, el copy, las paletas, la tipografía y el responsive son los de la versión aprobada (`main`).
 
 | Dónde | Qué usa |
 |---|---|
 | Marca madre: barra, pie, favicon y marca de agua | Imagotipo de Luis |
-| Meta Ads: logos, testimonio y marca de agua del curso | Infinito, en azules |
-| Go High Level | Tres flechas que suben, en verde y cian |
-| Agentes IA | Mascota en pixel art, en naranja |
+| Meta Ads: logos, testimonio y marca de agua del curso | Símbolo de Meta, con sus azules |
+| Go High Level | Flechas de HighLevel, con sus colores |
+| Agentes IA | Mascota de Claude Code, en naranja |
 | Hero, recursos con IA y cierre | Píldora gruesa |
 | Curso Meta Ads (portada y recursos) | Píldora fina |
 | Curso Go High Level | Círculo |
@@ -55,13 +57,13 @@ Todo está aplicado en toda la landing. La estructura, el copy, las paletas, la 
 Hay una sola definición, al inicio de `index.html`, en una caja de 100 × 100:
 
 - `<path id="imagotipo">`: la marca madre. Usa `fill-rule="evenodd"` para que la píldora quede calada.
-- `<path id="imagotipo-meta">`, `imagotipo-ghl` e `imagotipo-ia`: los cursos. El infinito es un trazo (`stroke-width`), no un relleno.
+- `<symbol id="imagotipo-meta">`, `imagotipo-ghl` e `imagotipo-ia`: los cursos, con sus colores. En fondo oscuro (`.logo-svg--blanco`), la variable `--mono` los pasa a blanco y `--ojos` cala los ojos de la mascota.
 - `<path id="forma-fina">`, `forma-circulo` y `forma-gruesa`: las formas para recortar fotos (`clipPath`).
 - `#simbolo` es el imagotipo listo para usar: enseña el del tema en que está (`data-theme`), según las variables `--imagotipo-*` de `styles.css`. `#simbolo-logo` es el mismo con aire alrededor, para los logos con letras.
 - Los logos son `#simbolo-logo` más las letras oficiales (`#palabra-…`). En `script.js` los arma la función `logo()`.
 - Las fotos son capas en `assets/img/capas/`: un fondo que se recorta con una forma y, encima, la persona y las tarjetas. En `script.js` las arma `fotoForma()`.
 - Qué forma lleva cada curso: el objeto `FORMA` de `script.js`. Para cambiarla, escribe `fina`, `circulo` o `gruesa`.
-- Favicon: `assets/logos/imagotipo.svg`. Los imagotipos de los cursos, sueltos y con su degradado: `assets/logos/imagotipo-meta.svg`, `-ghl` e `-ia`. Las formas sueltas, para usarlas en otras piezas: `assets/logos/forma-fina.svg`, `forma-circulo.svg` y `forma-gruesa.svg`.
+- Favicon: `assets/logos/imagotipo.svg`. Los imagotipos de los cursos, sueltos y con sus colores: `assets/logos/imagotipo-meta.svg`, `-ghl` e `-ia`. Las formas sueltas, para usarlas en otras piezas: `assets/logos/forma-fina.svg`, `forma-circulo.svg` y `forma-gruesa.svg`.
 
 Para cambiar el imagotipo o una forma en toda la página, cambia su atributo `d`.
 

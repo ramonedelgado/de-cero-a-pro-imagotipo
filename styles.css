@@ -172,7 +172,7 @@ p { text-wrap: pretty; }
 [data-theme="ia"] { --imagotipo-marca: none; --imagotipo-ia: inline; }
 .logo-svg { width: auto; fill: #2D2D2D; }
 .logo-svg__simbolo { fill: var(--c-simbolo); }
-.logo-svg--blanco, .logo-svg--blanco .logo-svg__simbolo { fill: #F7F7F7; --c-trazo: #F7F7F7; }
+.logo-svg--blanco, .logo-svg--blanco .logo-svg__simbolo { fill: #F7F7F7; --mono: #F7F7F7; --ojos: transparent; }
 .foto-forma { overflow: hidden; }
 .entrada { font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); line-height: 1.6; max-width: 52ch; color: var(--gris-texto); }
 .sim { font: 700 .75em/1 var(--texto); letter-spacing: .02em; white-space: nowrap; }
