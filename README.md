@@ -43,7 +43,7 @@ Todo está aplicado en toda la landing. La estructura, el copy, las paletas, la 
 |---|---|
 | Marca madre: barra, pie, favicon y marca de agua | Imagotipo de Luis |
 | Meta Ads: logos, testimonio y marca de agua del curso | Símbolo de Meta, con sus azules |
-| Go High Level | Flechas de HighLevel, con sus colores |
+| Go High Level | Flechas de HighLevel en diagonal (versión del PDF del 19 dic.), con sus colores |
 | Agentes IA | Mascota de Claude Code, en naranja |
 | Hero, recursos con IA y cierre | Píldora gruesa |
 | Curso Meta Ads (portada y recursos) | Píldora fina |
