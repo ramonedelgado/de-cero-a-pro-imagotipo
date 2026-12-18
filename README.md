@@ -33,11 +33,16 @@ Esta rama solo cambia el imagotipo. El de barras crecientes se leía como una on
 - `Logo De Cero a Pro Imagotipo.pdf`: cuadrado redondeado con una píldora diagonal calada.
 - `Logo De Cero a Pro FORMs.pdf`: píldora fina, círculo y píldora gruesa.
 
-Ambos están aplicados en toda la landing. La estructura, el copy, las paletas, la tipografía y el responsive son los de la versión aprobada (`main`).
+Después, cada curso recibió su propio imagotipo. Los tres son dibujos propios que evocan la herramienta: no son el logo de Meta, las flechas oficiales de HighLevel ni la mascota de Claude Code. Usar esas marcas en el logo de un curso de pago puede dar a entender respaldo de esas empresas. Si Luis consigue permiso y los archivos oficiales, basta con cambiar el `d` del trazo correspondiente.
+
+Todo está aplicado en toda la landing. La estructura, el copy, las paletas, la tipografía y el responsive son los de la versión aprobada (`main`).
 
 | Dónde | Qué usa |
 |---|---|
-| Logos (barra, rutas, cursos, precios, pie), favicon, marca de agua y testimonios | Imagotipo, con el degradado del curso |
+| Marca madre: barra, pie, favicon y marca de agua | Imagotipo de Luis |
+| Meta Ads: logos, testimonio y marca de agua del curso | Infinito, en azules |
+| Go High Level | Tres flechas que suben, en verde y cian |
+| Agentes IA | Mascota en pixel art, en naranja |
 | Hero, recursos con IA y cierre | Píldora gruesa |
 | Curso Meta Ads (portada y recursos) | Píldora fina |
 | Curso Go High Level | Círculo |
@@ -49,13 +54,14 @@ Ambos están aplicados en toda la landing. La estructura, el copy, las paletas, 
 
 Hay una sola definición, al inicio de `index.html`, en una caja de 100 × 100:
 
-- `<path id="imagotipo">`: el logo. Usa `fill-rule="evenodd"` para que la píldora quede calada.
+- `<path id="imagotipo">`: la marca madre. Usa `fill-rule="evenodd"` para que la píldora quede calada.
+- `<path id="imagotipo-meta">`, `imagotipo-ghl` e `imagotipo-ia`: los cursos. El infinito es un trazo (`stroke-width`), no un relleno.
 - `<path id="forma-fina">`, `forma-circulo` y `forma-gruesa`: las formas para recortar fotos (`clipPath`).
-- `#simbolo` es el imagotipo listo para usar. `#simbolo-logo` es el mismo con aire alrededor, para los logos con letras.
+- `#simbolo` es el imagotipo listo para usar: enseña el del tema en que está (`data-theme`), según las variables `--imagotipo-*` de `styles.css`. `#simbolo-logo` es el mismo con aire alrededor, para los logos con letras.
 - Los logos son `#simbolo-logo` más las letras oficiales (`#palabra-…`). En `script.js` los arma la función `logo()`.
 - Las fotos son capas en `assets/img/capas/`: un fondo que se recorta con una forma y, encima, la persona y las tarjetas. En `script.js` las arma `fotoForma()`.
 - Qué forma lleva cada curso: el objeto `FORMA` de `script.js`. Para cambiarla, escribe `fina`, `circulo` o `gruesa`.
-- Favicon: `assets/logos/imagotipo.svg`. Las formas sueltas, para usarlas en otras piezas: `assets/logos/forma-fina.svg`, `forma-circulo.svg` y `forma-gruesa.svg`.
+- Favicon: `assets/logos/imagotipo.svg`. Los imagotipos de los cursos, sueltos y con su degradado: `assets/logos/imagotipo-meta.svg`, `-ghl` e `-ia`. Las formas sueltas, para usarlas en otras piezas: `assets/logos/forma-fina.svg`, `forma-circulo.svg` y `forma-gruesa.svg`.
 
 Para cambiar el imagotipo o una forma en toda la página, cambia su atributo `d`.
 
