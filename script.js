@@ -129,15 +129,16 @@ const SIMBOLO = '<svg class="simbolo" viewBox="0 0 100 100" aria-hidden="true"><
 const LOGOS = {"meta-h":["0 0 850.97 150.5",851,151,0,11.3,128],"meta-a":["0 0 826.58 298.61",827,299,4.4,29.3,240],"ghl-h":["0 0 850.97 150.5",851,151,4,11.3,128],"ghl-a":["0 0 612.39 298.61",612,299,0,29.3,240],"ia-h":["0 0 850.97 150.5",851,151,4.1,11.3,128],"ia-a":["0 0 861.52 298.61",862,299,0,29.3,240]};
 const logo = (clave, { clase = '', etiqueta = '', blanco = false } = {}) => {
   const [vb, w, h, x, y, s] = LOGOS[clave];
-  return `<svg class="logo-svg${blanco ? ' logo-svg--blanco' : ''}${clase ? ` ${clase}` : ''}" viewBox="${vb}" width="${w}" height="${h}" ${etiqueta ? `role="img" aria-label="${etiqueta}"` : 'aria-hidden="true"'}><use class="logo-svg__simbolo" href="#simbolo" x="${x}" y="${y}" width="${s}" height="${s}"/><use href="#palabra-${clave}"/></svg>`;
+  return `<svg class="logo-svg${blanco ? ' logo-svg--blanco' : ''}${clase ? ` ${clase}` : ''}" viewBox="${vb}" width="${w}" height="${h}" ${etiqueta ? `role="img" aria-label="${etiqueta}"` : 'aria-hidden="true"'}><use class="logo-svg__simbolo" href="#simbolo-logo" x="${x}" y="${y}" width="${s}" height="${s}"/><use href="#palabra-${clave}"/></svg>`;
 };
-/* Foto en capas: el fondo se recorta con el imagotipo del tema y la persona y las tarjetas van encima */
+/* Forma de cada curso para recortar las fotos (#forma-… en index.html) */
+const FORMA = { marca: 'gruesa', meta: 'fina', ghl: 'circulo', ia: 'gruesa' };
+/* Foto en capas: el fondo se recorta con la forma del curso y la persona y las tarjetas van encima */
 const recorte = (x, y, s) => `transform="translate(${x} ${y}) scale(${s / 100})"`;
 const fotoForma = ({ id, capa, forma, ancho, alto, caja, alt, encaje = 'xMaxYMax meet' }) => `
   <svg class="foto-forma" viewBox="0 0 ${ancho} ${alto}" width="${ancho}" height="${alto}" preserveAspectRatio="${encaje}" role="img" aria-label="${alt}">
-    <clipPath id="recorte-${id}"><use href="#imagotipo-${forma}" ${recorte(...caja)}/></clipPath>
+    <clipPath id="recorte-${id}"><use href="#forma-${forma}" ${recorte(...caja)}/></clipPath>
     <image href="assets/img/capas/${capa}-fondo.webp" width="${ancho}" height="${alto}" preserveAspectRatio="xMidYMid slice" clip-path="url(#recorte-${id})"/>
-    <use class="foto-forma__detalle" href="#imagotipo-detalle" ${recorte(...caja)}/>
     <image href="assets/img/capas/${capa}-frente.webp" width="${ancho}" height="${alto}"/>
   </svg>`;
 const ids = Object.keys(CURSOS);
@@ -145,7 +146,7 @@ const lista = (items) => `<ul class="lista">${items.map((i) => `<li>${t(i)}</li>
 
 const plantillaDetalle = (id, c) => `
   <div class="portada">
-    <figure class="portada__imagen">${fotoForma({ id: 'portada', capa: c.imagen.capa, forma: id, ancho: 1400, alto: 1500, caja: [262, 150, 1150], alt: c.imagen.alt })}</figure>
+    <figure class="portada__imagen">${fotoForma({ id: 'portada', capa: c.imagen.capa, forma: FORMA[id], ancho: 1400, alto: 1500, caja: [262, 150, 1150], alt: c.imagen.alt })}</figure>
     <div class="portada__texto">
       ${logo(`${c.logo}-h`, { clase: 'portada__logo', blanco: true })}
       <h3>De Cero a Pro en <b>${c.nombreCorto}</b></h3>
@@ -324,9 +325,9 @@ function actualizarTaller() {
   const capa = `assets/img/capas/recursos-${c ? c.hash : 'marca'}`;
   $('[data-capa="fondo"]', suite).setAttribute('href', `${capa}-fondo.webp`);
   $('[data-capa="frente"]', suite).setAttribute('href', `${capa}-frente.webp`);
-  $('#recorte-suite use', suite).setAttribute('href', `#imagotipo-${c ? paleta : 'marca'}`);
+  $('#recorte-suite use', suite).setAttribute('href', `#forma-${FORMA[c ? paleta : 'marca']}`);
   const espacio = formato === '16:9' ? 'espacio negativo a la izquierda' : 'espacio negativo en el tercio superior';
-  $('#prompt-texto').textContent = `Composición publicitaria en formato ${formato}. Un profesional recortado, de medio cuerpo, sonríe con una tableta. Detrás, la silueta entera del imagotipo adjunto, grande y de bordes limpios, funciona como ventana hacia un interior moderno de madera curva. Colores: ${c ? c.paleta : PALETA_MARCA}. Luz suave, ${espacio} para el titular, sin texto dentro de la imagen.`;
+  $('#prompt-texto').textContent = `Composición publicitaria en formato ${formato}. Un profesional recortado, de medio cuerpo, sonríe con una tableta. Detrás, la silueta entera de la forma adjunta, grande y de bordes limpios, funciona como ventana hacia un interior moderno de madera curva. Colores: ${c ? c.paleta : PALETA_MARCA}. Luz suave, ${espacio} para el titular, sin texto dentro de la imagen.`;
 }
 $$('.taller input').forEach((i) => i.addEventListener('change', actualizarTaller));
 actualizarTaller();

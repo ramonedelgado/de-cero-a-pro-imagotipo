@@ -2,7 +2,7 @@
 
 Maqueta en HTML, CSS y JavaScript vanilla. Una landing, una plantilla y tres pieles de color: Meta Ads, Go High Level y Agentes IA.
 
-La línea gráfica sale de los logos oficiales: el imagotipo, el degradado de cada curso y la idea de la forma como ventana hacia una foto. En esta rama el imagotipo está en revisión (ver abajo). La estructura sigue la landing de UnoSuite. Los titulares usan Neue Montreal en mayúsculas, la misma familia visual que los logos.
+La línea gráfica sale de los logos oficiales: el imagotipo, el degradado de cada curso y la idea de la forma como ventana hacia una foto. En esta rama se aplica el imagotipo nuevo de Luis y sus formas (ver abajo). La estructura sigue la landing de UnoSuite. Los titulares usan Neue Montreal en mayúsculas, la misma familia visual que los logos.
 
 ## Cómo abrirla
 
@@ -22,48 +22,42 @@ Cada curso tiene su propia dirección, útil para enviar cada anuncio a su curso
 | `styles.css` | Tokens, temas y componentes |
 | `script.js` | Contenido de los cursos (`CURSOS`), plantillas y comportamiento |
 | `prompts-imagenes.md` | Prompts para generar cada imagen |
-| `imagotipo-revision.js` | **Temporal.** Selector A / B / C del imagotipo. Se borra al elegir |
 | `assets/fonts/` | Neue Montreal Thin y Bold, Raleway Light y Bold |
 | `assets/logos/` | 24 logos en SVG: marca madre y tres cursos, en apilado, horizontal e isotipo, en color y en blanco. El horizontal va en el panel del hero, los precios y el cierre |
 | `assets/img/` | Composiciones y fondos degradados en WebP. Los prompts y el uso de cada una están en `prompts-imagenes.md` |
 
-## Rama `imagotipo-organico`: tres propuestas de imagotipo
+## Rama `imagotipo-organico`: imagotipo nuevo y formas
 
-Esta rama solo cambia el imagotipo. El de barras crecientes se leía como una onda de audio, así que aquí hay tres propuestas aplicadas en toda la landing, para compararlas en contexto. La estructura, el copy, las paletas, la tipografía y el responsive son los de la versión aprobada (`main`).
+Esta rama solo cambia el imagotipo. El de barras crecientes se leía como una onda de audio. Después de revisar tres propuestas (A, B y C), Luis entregó el imagotipo definitivo y tres formas de apoyo:
 
-| Propuesta | Forma | Qué cambia |
-|---|---|---|
-| **A · Círculos que se cruzan** | Un círculo chico (cero) y uno grande (pro) que se cortan. La intersección se aclara | La foto vive dentro de los dos círculos. Es la misma forma en los tres cursos |
-| **B · Forma orgánica** | Una mancha fluida y asimétrica con una semilla pequeña al lado | Cada curso tiene su propia silueta, del mismo sistema. La foto vive dentro de la mancha |
-| **C · Birrete** | Tablero en rombo y copa, sin detalles de caricatura. La borla es la única línea | La foto vive dentro del birrete. La borla toma el color del curso |
+- `Logo De Cero a Pro Imagotipo.pdf`: cuadrado redondeado con una píldora diagonal calada.
+- `Logo De Cero a Pro FORMs.pdf`: píldora fina, círculo y píldora gruesa.
 
-### Cómo cambiar de propuesta
+Ambos están aplicados en toda la landing. La estructura, el copy, las paletas, la tipografía y el responsive son los de la versión aprobada (`main`).
 
-- Usa el selector **A · B · C** de la esquina inferior izquierda. Cambia toda la página al instante: logos, favicon, marca de agua, testimonios y recortes de foto.
-- Para mandar una propuesta concreta, añade `?imagotipo=a`, `?imagotipo=b` o `?imagotipo=c` a la dirección. El navegador recuerda la última elegida.
+| Dónde | Qué usa |
+|---|---|
+| Logos (barra, rutas, cursos, precios, pie), favicon, marca de agua y testimonios | Imagotipo, con el degradado del curso |
+| Hero, recursos con IA y cierre | Píldora gruesa |
+| Curso Meta Ads (portada y recursos) | Píldora fina |
+| Curso Go High Level | Círculo |
+| Curso Agentes IA | Píldora gruesa |
+| "Cómo funciona" | De cero a pro: círculo, fina, círculo, fina y gruesa, cada vez más grandes |
+| Preguntas frecuentes (marcador) | Círculo |
 
-### Dónde vive el imagotipo
+### Dónde viven
 
-Hay una sola definición: los cinco trazos `<path id="imagotipo-…">` al inicio de `index.html`, en una caja de 100 × 100.
+Hay una sola definición, al inicio de `index.html`, en una caja de 100 × 100:
 
-- `imagotipo-marca`, `-meta`, `-ghl` e `-ia` son la silueta de cada tema. En A y C las cuatro son iguales.
-- `imagotipo-detalle` es la capa de encima: la lente en A y la borla en C. En B está vacía.
-- `#simbolo` muestra la silueta del tema en que está. Las variables `--forma-*` de `styles.css` eligen cuál.
-- Los logos son `#simbolo` más las letras oficiales (`#palabra-…`). En `script.js` los arma la función `logo()`.
-- Las fotos son capas en `assets/img/capas/`: un fondo que se recorta con el imagotipo (`clipPath`) y, encima, la persona y las tarjetas. En `script.js` las arma `fotoForma()`.
-- Los favicons de cada propuesta son `assets/logos/imagotipo-a.svg`, `-b` y `-c`.
+- `<path id="imagotipo">`: el logo. Usa `fill-rule="evenodd"` para que la píldora quede calada.
+- `<path id="forma-fina">`, `forma-circulo` y `forma-gruesa`: las formas para recortar fotos (`clipPath`).
+- `#simbolo` es el imagotipo listo para usar. `#simbolo-logo` es el mismo con aire alrededor, para los logos con letras.
+- Los logos son `#simbolo-logo` más las letras oficiales (`#palabra-…`). En `script.js` los arma la función `logo()`.
+- Las fotos son capas en `assets/img/capas/`: un fondo que se recorta con una forma y, encima, la persona y las tarjetas. En `script.js` las arma `fotoForma()`.
+- Qué forma lleva cada curso: el objeto `FORMA` de `script.js`. Para cambiarla, escribe `fina`, `circulo` o `gruesa`.
+- Favicon: `assets/logos/imagotipo.svg`. Las formas sueltas, para usarlas en otras piezas: `assets/logos/forma-fina.svg`, `forma-circulo.svg` y `forma-gruesa.svg`.
 
-### Dejar fija la propuesta elegida y quitar el selector
-
-1. Abre `imagotipo-revision.js` y busca la propuesta elegida dentro de `PROPUESTAS`.
-2. Copia sus trazos `marca`, `meta`, `ghl` e `ia` en el atributo `d` de los `<path>` del mismo nombre en `index.html`.
-3. Copia `detalle` en `d` de `imagotipo-detalle`:
-   - **A:** deja `fill="#FFFFFF"` y `fill-opacity="0.34"`.
-   - **B:** deja `d=""`.
-   - **C:** borra el atributo `fill` y deja `fill-opacity="1"`, para que la borla tome el color del curso.
-4. En `<link rel="icon">`, apunta a `assets/logos/imagotipo-X.svg`, con la letra de la propuesta elegida.
-5. Borra la línea `<script src="imagotipo-revision.js" defer></script>` de `index.html` y borra el archivo `imagotipo-revision.js`.
-6. Opcional: borra los favicons de las propuestas descartadas. También puedes borrar las imágenes y los logos que ya no se usan: `hero-ecosistema.webp`, `portada-*.webp`, `recursos-*.webp`, `metodo-progresion.webp` y los `logo-*.svg`.
+Para cambiar el imagotipo o una forma en toda la página, cambia su atributo `d`.
 
 ### Volver a la versión aprobada
 
@@ -73,7 +67,7 @@ La rama `main` no se tocó y GitHub Pages sigue publicándola. Si Luis prefiere 
 git checkout main
 ```
 
-Para borrar la rama de propuestas, en tu equipo y en GitHub:
+Para borrar esta rama, en tu equipo y en GitHub:
 
 ```bash
 git branch -D imagotipo-organico
@@ -82,7 +76,7 @@ git push origin --delete imagotipo-organico
 
 ### Imágenes pendientes en esta rama
 
-Las fotos de la pareja (preguntas frecuentes) y de la ejecutiva (cierre) llegaron con las barras dentro del archivo y sin capas separadas. En esta rama muestran un marcador con la proporción correcta. Los prompts para generarlas por capas están en `prompts-imagenes.md`, en "Imagotipo nuevo". La banda de "Cómo funciona" ahora se arma en vivo: el imagotipo en cinco tamaños sobre la foto de ciudad.
+Las fotos de la pareja (preguntas frecuentes) y de la ejecutiva (cierre) llegaron con las barras dentro del archivo y sin capas separadas. En esta rama muestran un marcador con la proporción correcta. Los prompts para generarlas por capas están en `prompts-imagenes.md`, en "Imagotipo nuevo". La banda de "Cómo funciona" se arma en vivo: cinco formas sobre la foto de ciudad.
 
 ## Dónde sustituir el copy simulado
 

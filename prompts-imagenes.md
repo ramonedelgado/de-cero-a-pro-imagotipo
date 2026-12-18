@@ -2,13 +2,13 @@
 
 La página ya tiene todas sus imágenes. Estos prompts sirven para crear variantes con otras personas, espacios o formatos, dentro de la misma línea gráfica.
 
-> **Rama `imagotipo-organico`:** los prompts de abajo describen el isotipo anterior, de seis formas. Para el imagotipo nuevo usa la sección "Imagotipo nuevo", justo debajo.
+> **Rama `imagotipo-organico`:** los prompts de abajo describen el isotipo anterior, de seis formas. Para el imagotipo nuevo y sus formas usa la sección "Imagotipo nuevo", justo debajo.
 
 ## Imagotipo nuevo (rama `imagotipo-organico`)
 
-En esta rama, la página arma las fotos en vivo: recorta un fondo con el imagotipo y pone encima a la persona. Por eso conviene generar **dos capas por imagen**: la persona recortada sobre fondo transparente y el espacio de fondo, sin forma. Así sirven para A, B o C sin generarlas de nuevo.
+En esta rama, la página arma las fotos en vivo: recorta un fondo con una de las formas y pone encima a la persona. Por eso conviene generar **dos capas por imagen**: la persona recortada sobre fondo transparente y el espacio de fondo, sin forma. Así sirven con cualquier forma sin generarlas de nuevo.
 
-Adjunta como referencia el favicon de la propuesta elegida (`assets/logos/imagotipo-a.svg`, `-b` o `-c`) y `assets/img/capas/hero-frente.webp` para el estilo de luz y recorte.
+Adjunta como referencia la forma que va a recortar la foto (`assets/logos/forma-circulo.svg` en preguntas frecuentes, `forma-gruesa.svg` en el cierre) y `assets/img/capas/hero-frente.webp` para el estilo de luz y recorte.
 
 ### Preguntas frecuentes · pareja
 

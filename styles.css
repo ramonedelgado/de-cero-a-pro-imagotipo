@@ -163,15 +163,10 @@ p { text-wrap: pretty; }
 .logo { display: inline-flex; align-items: center; min-height: 44px; }
 .logo .logo-svg { width: auto; height: 22px; }
 .logo--pie .logo-svg { height: 84px; }
-/* Isotipo con el degradado de su curso */
+/* Imagotipo con el degradado de su curso */
 .simbolo { flex: none; width: auto; height: 50px; aspect-ratio: 1; fill: var(--c-simbolo); }
-/* Imagotipo (definido una vez en index.html): cada tema enseña su versión del trazo */
-:root, [data-theme] { --forma-marca: inline; --forma-meta: none; --forma-ghl: none; --forma-ia: none; }
-[data-theme="meta"] { --forma-marca: none; --forma-meta: inline; }
-[data-theme="ghl"] { --forma-marca: none; --forma-ghl: inline; }
-[data-theme="ia"] { --forma-marca: none; --forma-ia: inline; }
 .logo-svg { width: auto; fill: #2D2D2D; }
-.logo-svg__simbolo, .foto-forma__detalle { fill: var(--c-simbolo); }
+.logo-svg__simbolo { fill: var(--c-simbolo); }
 .logo-svg--blanco, .logo-svg--blanco .logo-svg__simbolo { fill: #F7F7F7; }
 .foto-forma { overflow: hidden; }
 .entrada { font-size: clamp(1.0625rem, 1.4vw, 1.1875rem); line-height: 1.6; max-width: 52ch; color: var(--gris-texto); }
