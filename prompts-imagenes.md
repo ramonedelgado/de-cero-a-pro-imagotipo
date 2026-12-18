@@ -2,6 +2,34 @@
 
 La página ya tiene todas sus imágenes. Estos prompts sirven para crear variantes con otras personas, espacios o formatos, dentro de la misma línea gráfica.
 
+> **Rama `imagotipo-organico`:** los prompts de abajo describen el isotipo anterior, de seis formas. Para el imagotipo nuevo usa la sección "Imagotipo nuevo", justo debajo.
+
+## Imagotipo nuevo (rama `imagotipo-organico`)
+
+En esta rama, la página arma las fotos en vivo: recorta un fondo con el imagotipo y pone encima a la persona. Por eso conviene generar **dos capas por imagen**: la persona recortada sobre fondo transparente y el espacio de fondo, sin forma. Así sirven para A, B o C sin generarlas de nuevo.
+
+Adjunta como referencia el favicon de la propuesta elegida (`assets/logos/imagotipo-a.svg`, `-b` o `-c`) y `assets/img/capas/hero-frente.webp` para el estilo de luz y recorte.
+
+### Preguntas frecuentes · pareja
+
+Sustituye al marcador de `.faq__imagen`. Proporción 1117×1500, unos 3:4.
+
+```text
+Capa 1. Fotografía editorial realista, proporción 3:4, fondo transparente. Una mujer y un hombre de medio cuerpo revisan juntos una tableta y sonríen. Ella lleva saco beige; él, suéter gris claro y camisa blanca. Recorte preciso de pelo y manos. La cintura se desvanece suavemente hacia transparente. Luz natural suave. Sin texto, letras ni logos.
+Capa 2. El mismo encuadre 3:4, sin personas: una oficina luminosa y moderna, con balcones curvos de vidrio, madera clara y líneas de luz cálida. Fotografía realista, sin texto.
+```
+
+### Cierre · ejecutiva frente a la ciudad
+
+Sustituye al marcador de `.cierre__imagen`. Proporción 1191×1600, unos 3:4. Va sobre fondo grafito.
+
+```text
+Capa 1. Fotografía editorial realista, proporción 3:4, fondo transparente. Una profesional de traje gris oscuro, de espaldas a tres cuartos, mira hacia el horizonte con las manos en los bolsillos. Recorte preciso. La cadera se desvanece suavemente hacia transparente. Luz de atardecer suave. Sin texto, letras ni logos.
+Capa 2. El mismo encuadre 3:4, sin personas: una ciudad al anochecer vista desde lo alto, con edificios iluminados y cielo azul profundo. Fotografía realista, sin texto.
+```
+
+Guarda las capas en `assets/img/capas/` como `faq-frente.webp`, `faq-fondo.webp`, `cierre-frente.webp` y `cierre-fondo.webp`. Después cambia el marcador por el mismo bloque `<svg class="foto-forma">` del hero, con esas rutas.
+
 ## Cómo usarlos
 
 1. Adjunta siempre dos referencias: `assets/img/hero-ecosistema.webp` y el isotipo del curso, en `assets/logos/`.

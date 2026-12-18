@@ -15,10 +15,10 @@ const CURSOS = {
     hash: 'meta-ads',
     nombre: ['Meta', 'Ads'],
     nombreCorto: 'Meta Ads',
-    logo: 'assets/logos/logo-meta',
+    logo: 'meta',
     iconos: { beneficios: ['diana', 'usuarios', 'imagen', 'grafica'], temario: ['capas', 'usuarios', 'imagen', 'nodos', 'sube'] },
     promesa: 'Crea campañas que venden y entiende cada número antes de invertir más.',
-    imagen: { src: 'assets/img/portada-meta-ads.webp', alt: 'Un profesional sonríe junto a una gráfica que sube. Detrás, las formas del logo dejan ver una ciudad en azul' },
+    imagen: { capa: 'portada-meta-ads', alt: 'Un profesional sonríe junto a una gráfica que sube. Detrás, la forma del logo deja ver una ciudad en azul' },
     duracion: '6 semanas [SIMULADO]',
     nivel: 'Desde cero [SIMULADO]',
     precio: '$197',
@@ -49,10 +49,10 @@ const CURSOS = {
     hash: 'go-high-level',
     nombre: ['Go', 'High Level'],
     nombreCorto: 'Go High Level',
-    logo: 'assets/logos/logo-ghl',
+    logo: 'ghl',
     iconos: { beneficios: ['usuarios', 'plantilla', 'chat', 'calendario'], temario: ['ajustes', 'plantilla', 'rayo', 'chat', 'grafica'] },
     promesa: 'Reúne prospectos, citas y mensajes en un sistema que da seguimiento por ti.',
-    imagen: { src: 'assets/img/portada-go-high-level.webp', alt: 'Unas manos usan una tableta que sale de las formas del logo en verde, con un calendario y un tablero de etapas' },
+    imagen: { capa: 'portada-go-high-level', alt: 'Unas manos usan una tableta que sale de la forma del logo en verde, con un calendario y un tablero de etapas' },
     duracion: '8 semanas [SIMULADO]',
     nivel: 'Principiante a intermedio [SIMULADO]',
     precio: '$247',
@@ -83,10 +83,10 @@ const CURSOS = {
     hash: 'agentes-ia',
     nombre: ['Agentes', 'IA'],
     nombreCorto: 'Agentes IA',
-    logo: 'assets/logos/logo-ia',
+    logo: 'ia',
     iconos: { beneficios: ['reloj', 'sube', 'texto', 'nodos'], temario: ['agente', 'texto', 'chat', 'imagen', 'nodos'] },
     promesa: 'Construye asistentes que atienden, venden y crean contenido con tus propias reglas.',
-    imagen: { src: 'assets/img/portada-agentes-ia.webp', alt: 'Las formas del logo en naranja dejan ver una red de puntos conectados, con dos mensajes de chat y una gráfica' },
+    imagen: { capa: 'portada-agentes-ia', alt: 'La forma del logo en naranja deja ver una red de puntos conectados, con dos mensajes de chat y una gráfica' },
     duracion: '6 semanas [SIMULADO]',
     nivel: 'Desde cero, sin programar [SIMULADO]',
     precio: '$247',
@@ -123,16 +123,31 @@ const titulo = (c) => `${c.nombre[0]} <b>${c.nombre[1]}</b>`;
 /* Íconos de línea: los símbolos #i-… están al inicio de index.html */
 const ico = (n) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const FLECHA = ico('flecha');
-/* Isotipo con el degradado del curso (lo toma de data-theme) */
-const SIMBOLO = '<svg class="simbolo" viewBox="0 0 300 394" aria-hidden="true"><use href="#simbolo"/></svg>';
+/* Imagotipo con el degradado del curso (lo toma de data-theme). Se define una sola vez en index.html (#simbolo) */
+const SIMBOLO = '<svg class="simbolo" viewBox="0 0 100 100" aria-hidden="true"><use href="#simbolo"/></svg>';
+/* Logo = imagotipo + letras oficiales (#palabra-…). h: horizontal, a: apilado */
+const LOGOS = {"meta-h":["0 0 850.97 150.5",851,151,0,11.3,128],"meta-a":["0 0 826.58 298.61",827,299,4.4,29.3,240],"ghl-h":["0 0 850.97 150.5",851,151,4,11.3,128],"ghl-a":["0 0 612.39 298.61",612,299,0,29.3,240],"ia-h":["0 0 850.97 150.5",851,151,4.1,11.3,128],"ia-a":["0 0 861.52 298.61",862,299,0,29.3,240]};
+const logo = (clave, { clase = '', etiqueta = '', blanco = false } = {}) => {
+  const [vb, w, h, x, y, s] = LOGOS[clave];
+  return `<svg class="logo-svg${blanco ? ' logo-svg--blanco' : ''}${clase ? ` ${clase}` : ''}" viewBox="${vb}" width="${w}" height="${h}" ${etiqueta ? `role="img" aria-label="${etiqueta}"` : 'aria-hidden="true"'}><use class="logo-svg__simbolo" href="#simbolo" x="${x}" y="${y}" width="${s}" height="${s}"/><use href="#palabra-${clave}"/></svg>`;
+};
+/* Foto en capas: el fondo se recorta con el imagotipo del tema y la persona y las tarjetas van encima */
+const recorte = (x, y, s) => `transform="translate(${x} ${y}) scale(${s / 100})"`;
+const fotoForma = ({ id, capa, forma, ancho, alto, caja, alt, encaje = 'xMaxYMax meet' }) => `
+  <svg class="foto-forma" viewBox="0 0 ${ancho} ${alto}" width="${ancho}" height="${alto}" preserveAspectRatio="${encaje}" role="img" aria-label="${alt}">
+    <clipPath id="recorte-${id}"><use href="#imagotipo-${forma}" ${recorte(...caja)}/></clipPath>
+    <image href="assets/img/capas/${capa}-fondo.webp" width="${ancho}" height="${alto}" preserveAspectRatio="xMidYMid slice" clip-path="url(#recorte-${id})"/>
+    <use class="foto-forma__detalle" href="#imagotipo-detalle" ${recorte(...caja)}/>
+    <image href="assets/img/capas/${capa}-frente.webp" width="${ancho}" height="${alto}"/>
+  </svg>`;
 const ids = Object.keys(CURSOS);
 const lista = (items) => `<ul class="lista">${items.map((i) => `<li>${t(i)}</li>`).join('')}</ul>`;
 
 const plantillaDetalle = (id, c) => `
   <div class="portada">
-    <figure class="portada__imagen"><img src="${c.imagen.src}" alt="${c.imagen.alt}" width="1400" height="1500"></figure>
+    <figure class="portada__imagen">${fotoForma({ id: 'portada', capa: c.imagen.capa, forma: id, ancho: 1400, alto: 1500, caja: [262, 150, 1150], alt: c.imagen.alt })}</figure>
     <div class="portada__texto">
-      <img class="portada__logo" src="${c.logo}-horizontal-blanco.svg" alt="" width="851" height="151">
+      ${logo(`${c.logo}-h`, { clase: 'portada__logo', blanco: true })}
       <h3>De Cero a Pro en <b>${c.nombreCorto}</b></h3>
       <p class="portada__promesa">${c.promesa}</p>
       <dl class="datos">
@@ -171,7 +186,7 @@ const plantillaDetalle = (id, c) => `
 const PLANTILLAS = {
   comparativa: (id, c) => `
     <article class="columna aparece" data-theme="${id}">
-      <div class="columna__marca"><img src="${c.logo}-apilado-blanco.svg" alt="" height="299"></div>
+      <div class="columna__marca">${logo(`${c.logo}-a`, { blanco: true })}</div>
       <div class="columna__cabeza"><h3>${titulo(c)}</h3><p>${c.promesa}</p></div>
       <dl class="ficha">
         <div><dt>Para ti si</dt><dd>${c.ideal}</dd></div>
@@ -192,7 +207,7 @@ const PLANTILLAS = {
         <span><strong>${c.testimonio.quien} ${SIM}</strong>${c.testimonio.rol}, curso de ${c.nombreCorto}</span></figcaption>
     </figure>`,
   precios: (id, c) => `
-    <li data-theme="${id}"><h3><img src="${c.logo}-horizontal.svg" alt="${c.nombreCorto} De Cero a Pro" width="851" height="151"></h3><p>${c.precio} <small>USD ${SIM}</small></p>
+    <li data-theme="${id}"><h3>${logo(`${c.logo}-h`, { etiqueta: `${c.nombreCorto} De Cero a Pro` })}</h3><p>${c.precio} <small>USD ${SIM}</small></p>
       <button class="btn btn--chico" type="button" data-pago="${id}" aria-label="Entrar al curso de ${c.nombreCorto}">Entrar</button></li>`
 };
 
@@ -299,16 +314,19 @@ document.addEventListener('click', (e) => {
 
 /* Recursos con IA: paleta y formato reescriben la imagen y el prompt */
 const suite = $('#suite');
-const PALETA_MARCA = 'negro #161616, gris #2D2D2D y blanco #F7F7F7, con madera y luz cálida dentro de las formas';
+const PALETA_MARCA = 'negro #161616, gris #2D2D2D y blanco #F7F7F7, con madera y luz cálida dentro de toda la silueta';
 function actualizarTaller() {
   const paleta = $('input[name="paleta"]:checked').value;
   const formato = $('input[name="formato"]:checked').value;
   const c = CURSOS[paleta];
   if (c) suite.dataset.theme = paleta; else delete suite.dataset.theme;
   suite.dataset.formato = formato;
-  $('img', suite).src = `assets/img/recursos-${c ? c.hash : 'marca'}.webp`;
+  const capa = `assets/img/capas/recursos-${c ? c.hash : 'marca'}`;
+  $('[data-capa="fondo"]', suite).setAttribute('href', `${capa}-fondo.webp`);
+  $('[data-capa="frente"]', suite).setAttribute('href', `${capa}-frente.webp`);
+  $('#recorte-suite use', suite).setAttribute('href', `#imagotipo-${c ? paleta : 'marca'}`);
   const espacio = formato === '16:9' ? 'espacio negativo a la izquierda' : 'espacio negativo en el tercio superior';
-  $('#prompt-texto').textContent = `Composición publicitaria en formato ${formato}. Un profesional recortado, de medio cuerpo, sonríe con una tableta. Detrás, las seis formas verticales del isotipo adjunto, de fina a llena, funcionan como ventanas hacia un interior moderno de madera curva. Colores: ${c ? c.paleta : PALETA_MARCA}. Luz suave, ${espacio} para el titular, sin texto dentro de la imagen.`;
+  $('#prompt-texto').textContent = `Composición publicitaria en formato ${formato}. Un profesional recortado, de medio cuerpo, sonríe con una tableta. Detrás, la silueta entera del imagotipo adjunto, grande y de bordes limpios, funciona como ventana hacia un interior moderno de madera curva. Colores: ${c ? c.paleta : PALETA_MARCA}. Luz suave, ${espacio} para el titular, sin texto dentro de la imagen.`;
 }
 $$('.taller input').forEach((i) => i.addEventListener('change', actualizarTaller));
 actualizarTaller();
@@ -335,4 +353,4 @@ if ('IntersectionObserver' in window) {
 }
 
 /* Precarga de las imágenes de los otros cursos para que el cambio sea inmediato */
-addEventListener('load', () => ids.forEach((id) => { new Image().src = CURSOS[id].imagen.src; }));
+addEventListener('load', () => ids.forEach((id) => ['fondo', 'frente'].forEach((capa) => { new Image().src = `assets/img/capas/${CURSOS[id].imagen.capa}-${capa}.webp`; })));
